@@ -7,7 +7,7 @@ Android için kurgusal hacker simülasyon oyunu. **Kotlin** ile yazılmıştır,
 ## Özellikler
 
 - **Terminal konsolu**: 30+ komutla gerçek hissiyatlı komut satırı (`scan`, `probe`, `hack`, `download`, `btc`, `shop`, `upgrade`...)
-- **Ağ tarayıcı**: 15 farklı güvenlik seviyesinde hedef (kütüphaneden ulusal güvenlik ajansına)
+- **Ağ tarayıcı**: 21 farklı güvenlik seviyesinde hedef (kütüphaneden ulusal güvenlik ajansına)
 - **Hack motoru**: donanım + yazılım + yeteneklere dayalı başarı şansı, ganimet, heat (iz sürülme) sistemi
 - **Heat & baskın**: iz bıraktıkça aranma seviyesi artar, 100'e ulaşırsa polis baskını
 - **Hikâye kampanyası**: 8 bölümlük "Koleksiyoncu" hikâyesi + frilans kontratları

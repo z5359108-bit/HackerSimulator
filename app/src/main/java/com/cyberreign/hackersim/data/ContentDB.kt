@@ -63,7 +63,9 @@ object ContentDB {
         SoftwareItem("sw_cracker_rainbow", "Gökkuşağı Atlası", "CRACK", 1800, 5, "Milyarlarca önceden hesaplanmış hash."),
         SoftwareItem("sw_stealth_proxy", "HayaletProxy", "STEALTH", 1000, 3, "Her saldırıyı 3 zombiden geçirir."),
         SoftwareItem("sw_stealth_wipe", "LogSilici", "STEALTH", 1400, 4, "İzlerinizi sistematik olarak yok eder."),
-        SoftwareItem("sw_av", "KalkanEder", "AV", 900, 4, "Geri saldırılardan korur, heat düşüşünü hızlandırır.")
+        SoftwareItem("sw_av", "KalkanEder", "AV", 900, 4, "Geri saldırılardan korur, heat düşüşünü hızlandırır."),
+        SoftwareItem("sw_sniffer", "Kablosuz Döküntü", "TOOL", 950, 3, "Wi-Fi trafiğini havada süzer."),
+        SoftwareItem("sw_rootkit", "DerinKök", "TOOL", 3200, 6, "Çekirdeğe yerleşen kalıcı erişim."),
     )
 
     val targets: List<TargetDef> = listOf(
@@ -81,7 +83,13 @@ object ContentDB {
         TargetDef("t_kripto", "Kripto Borsa Çekirdeği", "10.11.4.77", 9, "sw_exploit_zero", 5500, 11000, 34, 720, "Soğuk cüzdanlar sıcak para demek."),
         TargetDef("t_yazilim", "Yazılım Şirketi Git Sunucusu", "10.12.2.31", 6, "sw_exploit_adv", 1600, 3400, 18, 320, "Kaynak kodları rakiplere iyi para eder."),
         TargetDef("t_enerji", "Enerji Dağıtım SCADA", "10.13.7.5", 8, "sw_exploit_zero", 4000, 8000, 30, 560, "Bir şehrin ışıklarını söndürebilirsin."),
-        TargetDef("t_sosyal", "Sosyal Ağ Veri Merkezi", "10.14.3.88", 7, "sw_exploit_adv", 2400, 5000, 22, 400, "Milyonlarca profil tek sunucuda.")
+        TargetDef("t_sosyal", "Sosyal Ağ Veri Merkezi", "10.14.3.88", 7, "sw_exploit_adv", 2400, 5000, 22, 400, "Milyonlarca profil tek sunucuda."),
+        TargetDef("t_devlet", "Belediye Tescil Servisi", "10.15.2.9", 3, "sw_exploit_basic", 600, 1200, 9, 110, "Arsa kayıtları doğru ellere geçince çok para eder."),
+        TargetDef("t_otel", "Otel Rezervasyon Sunucusu", "10.16.4.21", 3, "sw_exploit_basic", 550, 1050, 9, 115, "Doluluk verisi tur operatörlerine satılır."),
+        TargetDef("t_sigorta", "Sigorta Şirketi Veri Ambarı", "10.17.1.33", 5, "sw_exploit_adv", 1800, 3800, 16, 340, "Risk modelleri rakiplerin rüyalarında bile yok."),
+        TargetDef("t_universite", "Üniversite Araştırma Ağı", "10.18.7.14", 5, "sw_exploit_adv", 1700, 3500, 16, 330, "Yayınlanmamış araştırma verileri tek kelimeye değer."),
+        TargetDef("t_oyun", "Oyun Şirketi Anti-Cheat", "10.19.2.58", 6, "sw_exploit_adv", 2000, 4000, 18, 350, "Cheater'ların cenneti bir exploit uzaklıkta."),
+        TargetDef("t_ticaret", "Uluslararası Ticaret Odası", "10.20.5.66", 7, "sw_exploit_adv", 2600, 5400, 22, 420, "Gümrük beyanlarında saklı olan anlaşmalar..."),
     )
 
     val missions: List<MissionDef> = listOf(
@@ -98,7 +106,11 @@ object ContentDB {
         MissionDef("m_c3", "Frilans: Kimlik Avı", "Sosyal mühendislik e-postası hazırla ve kimlik bilgilerini topla.", "SOCIAL", null, 2, 700, 130, false, 0),
         MissionDef("m_c4", "Frilans: Veri Sızıntısı", "Yazılım şirketinin Git sunucusundan commit geçmişini çek.", "DOWNLOAD", "t_yazilim", 5, 2600, 430, false, 0),
         MissionDef("m_c5", "Frilans: Borsa Kuyruğu", "Kripto borsanın emir kuyruğuna göz at.", "BREACH", "t_kripto", 8, 6500, 950, false, 0),
-        MissionDef("m_c6", "Frilans: Kara Borsa", "Karanlık ağ pazar yerinde bilgini sat.", "SOCIAL", null, 4, 1800, 300, false, 0)
+        MissionDef("m_c6", "Frilans: Kara Borsa", "Karanlık ağ pazar yerinde bilgini sat.", "SOCIAL", null, 4, 1800, 300, false, 0),
+        MissionDef("m_c7", "Frilans: Sigorta Dolandırıcılığı", "Sigorta veri ambarından risk modellerini çıkar.", "BREACH", "t_sigorta", 4, 2000, 320, false, 0),
+        MissionDef("m_c8", "Frilans: Tez Hırsızlığı", "Üniversite araştırma ağından yayınlanmamış veriyi indir.", "DOWNLOAD", "t_universite", 5, 2400, 400, false, 0),
+        MissionDef("m_c9", "Frilans: Anti-Cheat Sızması", "Oyun şirketinin anti-cheat sistemine sız.", "BREACH", "t_oyun", 6, 3000, 480, false, 0),
+        MissionDef("m_c10", "Frilans: Ticaret Sırları", "Ticaret odasının gümrük beyanlarını sızdır.", "DOWNLOAD", "t_ticaret", 7, 4200, 650, false, 0),
     )
 
     val achievements: List<AchievementDef> = listOf(

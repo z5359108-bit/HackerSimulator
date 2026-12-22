@@ -65,6 +65,9 @@ object TerminalCommands {
             "achievements" -> achievements()
             "log" -> log()
             "save" -> save()
+            "netmap" -> netmap()
+            "dossier" -> dossier(args)
+            "intel" -> intel()
             "sudo" -> sudo()
             "rm" -> rm()
             else -> listOf("bilinmeyen komut: $cmd (help dene)")
@@ -98,6 +101,9 @@ object TerminalCommands {
         "  achievements         - basarimlar",
         "  log                  - olay gunlugu",
         "  save                 - kaydet",
+        "  netmap               - ag haritasi (zorluk gruplu)",
+        "  dossier <id>         - hedef dosyasi",
+        "  intel                - piyasa ve heat raporu",
         "  clear                - ekran temizle"
     )
 
@@ -370,6 +376,63 @@ object TerminalCommands {
     private fun save(): List<String> {
         GameRepository.persist()
         return listOf(">> oyun kaydedildi")
+    }
+
+    private fun netmap(): List<String> {
+        val lines = mutableListOf("NETMAP - guvenlik seviyesine gore harita")
+        val groups = ContentDB.targets.groupBy { t ->
+            when {
+                t.security <= 3 -> "kolay"
+                t.security <= 6 -> "orta"
+                else -> "zor"
+            }
+        }
+        groups.forEach { (level, list) ->
+            lines += " $level (${list.size}):"
+            list.forEach { t ->
+                val bar = "#".repeat(t.security) + ".".repeat(10 - t.security)
+                val done = if (p().breached.contains(t.id)) " [OK]" else ""
+                lines += "   [${bar}] ${t.id.padEnd(10)} ${t.name}$done"
+            }
+        }
+        return lines
+    }
+
+    private fun dossier(args: List<String>): List<String> {
+        val t = resolveTarget(args.getOrNull(0))
+            ?: return listOf("kullanim: dossier <id>")
+        val breached = p().breached.contains(t.id)
+        return listOf(
+            "DOSYA: ${t.name}",
+            "  ip        : ${t.ip}",
+            "  guvenlik  : ${t.security}/10",
+            "  exploit   : ${t.minExploit?.let { ContentDB.software(it)?.name } ?: "gerekli degil"}",
+            "  ganimet   : ${Fmt.credits(t.lootMin)} - ${Fmt.credits(t.lootMax)}",
+            "  heat riski: ${t.heatOnSuccess}/40",
+            "  istihbarat: ${t.flavor}",
+            "  durum     : ${if (breached) "ELE GECIRILDI" else "saglam"}"
+        )
+    }
+
+    private fun intel(): List<String> {
+        val hist = Economy.history()
+        val last = hist.takeLast(10)
+        val trend = if (last.size >= 2) {
+            val delta = last.last() - last.first()
+            when {
+                delta > 500 -> "yükseliş ↑"
+                delta < -500 -> "düşüş ↓"
+                else -> "yatay →"
+            }
+        } else "belirsiz"
+        val p = p()
+        return listOf(
+            "INTEL RAPORU:",
+            "  btc fiyati : ${Fmt.price(Economy.btcPrice)} (trend: $trend)",
+            "  heat       : ${p.heat}/100 [${TraceSystem.heatLabel(p.heat)}]",
+            "  gizlilik   : ${Device.stealthScore(p)} puan",
+            if (p.heat >= 60) "  öneri: heat yüksek, 'cover' komutunu çalıştır" else "  öneri: net temiz, harekete geç"
+        )
     }
 
     private fun sudo(): List<String> = listOf(
