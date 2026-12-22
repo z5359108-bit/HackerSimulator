@@ -27,7 +27,9 @@ data class PlayerState(
     val completedMissions: LinkedHashSet<String> = LinkedHashSet(),
     var activeMission: String? = null,
     val breached: LinkedHashSet<String> = LinkedHashSet(),
-    val achievements: LinkedHashSet<String> = LinkedHashSet()
+    val achievements: LinkedHashSet<String> = LinkedHashSet(),
+    val intel: LinkedHashMap<String, Int> = LinkedHashMap(),
+    val botnet: LinkedHashSet<String> = LinkedHashSet()
 ) {
 
     fun addXp(amount: Long): Boolean {
@@ -70,6 +72,10 @@ data class PlayerState(
         o.put("activeMission", activeMission ?: JSONObject.NULL)
         o.put("breached", JSONArray(breached))
         o.put("achievements", JSONArray(achievements))
+        val intelJson = JSONObject()
+        intel.forEach { (k, v) -> intelJson.put(k, v) }
+        o.put("intel", intelJson)
+        o.put("botnet", JSONArray(botnet))
         return o
     }
 
@@ -107,6 +113,10 @@ data class PlayerState(
                 val arr = o.optJSONArray(key)
                 if (arr != null) for (i in 0 until arr.length()) set.add(arr.optString(i))
             }
+            val intelObj = o.optJSONObject("intel")
+            if (intelObj != null) intelObj.keys().forEach { k -> p.intel[k] = intelObj.optInt(k, 0) }
+            val botnetArr = o.optJSONArray("botnet")
+            if (botnetArr != null) for (i in 0 until botnetArr.length()) p.botnet.add(botnetArr.optString(i))
             p.activeMission = if (o.isNull("activeMission")) null else o.optString("activeMission")
             return p
         }

@@ -14,6 +14,7 @@ import com.cyberreign.hackersim.data.ContentDB
 import com.cyberreign.hackersim.data.GameRepository
 import com.cyberreign.hackersim.game.Device
 import com.cyberreign.hackersim.game.Economy
+import com.cyberreign.hackersim.game.HackerEngine
 import com.cyberreign.hackersim.game.MissionEngine
 import com.cyberreign.hackersim.game.SkillTree
 import com.cyberreign.hackersim.game.TickEngine
@@ -86,6 +87,18 @@ class DashboardFragment : Fragment() {
             else "Aktif görev yok."
         }
         view.findViewById<TextView>(R.id.dash_mission).text = missionText
+
+        val botnetCard = view.findViewById<TextView>(R.id.dash_botnet)
+        if (p.botnet.isEmpty()) {
+            botnetCard.text = "Zombi ağın yok. BotnetKit al, hedefleri ele geçir ve 'botnet recruit' ile pasif gelir kur."
+        } else {
+            botnetCard.text = "Zombi: ${p.botnet.size} | tick başına: ${Fmt.credits(HackerEngine.botnetIncomePerTick(p))}"
+        }
+
+        val session = HackerEngine.session
+        if (session != null) {
+            botnetCard.append("\n\n!! AKTİF OTURUM: iz ${session.trace}/100 — Ağ sekmesinden takip et.")
+        }
 
         val recent = EventLog.all().takeLast(3).joinToString("\n") { it.render() }
         view.findViewById<TextView>(R.id.dash_recent).text =

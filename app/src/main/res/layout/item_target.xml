@@ -20,7 +20,23 @@
             android:layout_height="wrap_content"
             android:textAppearance="@style/TextAppearance.CyberReign.Value"
             android:textColor="@color/neon_green"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:text="hedef"/>
+
+        <TextView
+            android:id="@+id/target_intel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="6dp"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:background="@drawable/bg_chip_amber"
+            android:textAppearance="@style/TextAppearance.CyberReign.Label"
+            android:textColor="@color/neon_amber"
+            android:text="intel %0"/>
 
         <TextView
             android:id="@+id/target_chance"
@@ -37,10 +53,20 @@
     </LinearLayout>
 
     <TextView
-        android:id="@+id/target_meta"
+        android:id="@+id/target_services"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
+        android:textAppearance="@style/TextAppearance.CyberReign.Body"
+        android:textSize="10sp"
+        android:textColor="@color/neon_cyan"
+        android:text="-"/>
+
+    <TextView
+        android:id="@+id/target_meta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
         android:textAppearance="@style/TextAppearance.CyberReign.Body"
         android:textSize="11sp"
         android:text="-"/>
@@ -57,8 +83,18 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
-            android:layout_marginRight="6dp"
-            android:text="PROBE"/>
+            android:layout_marginRight="4dp"
+            android:text="TARA"/>
+
+        <Button
+            android:id="@+id/btn_connect"
+            style="@style/Widget.CyberReign.Button.Ghost"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="2dp"
+            android:layout_marginRight="2dp"
+            android:text="BAĞLAN"/>
 
         <Button
             android:id="@+id/btn_hack"
@@ -66,6 +102,7 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
-            android:text="HACK"/>
+            android:layout_marginLeft="4dp"
+            android:text="HIZLI VUR"/>
     </LinearLayout>
 </LinearLayout>

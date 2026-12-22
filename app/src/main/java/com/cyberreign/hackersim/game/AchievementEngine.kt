@@ -36,6 +36,9 @@ object AchievementEngine {
         }
         "a_survivor" -> GameRepository.meta.optBoolean("survivor_flag", false)
         "a_collector" -> p.ownedHardware.containsAll(ContentDB.hardware.map { it.id })
+        "a_botnet" -> p.botnet.size >= 5
+        "a_agent" -> p.breached.contains("t_guvenlik")
+        "a_deep" -> GameRepository.meta.optBoolean("deep_clean_flag", false)
         else -> false
     }
 

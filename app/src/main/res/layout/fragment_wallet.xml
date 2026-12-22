@@ -67,12 +67,26 @@
             </LinearLayout>
         </LinearLayout>
 
-        <com.cyberreign.hackersim.ui.BtcChartView
-            android:id="@+id/btc_chart"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="120dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_panel"/>
+            android:padding="12dp"
+            android:background="@drawable/bg_panel">
+
+            <TextView
+                style="@style/TextAppearance.CyberReign.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="BTC / SON 60 TİK"/>
+
+            <com.cyberreign.hackersim.ui.BtcChartView
+                android:id="@+id/btc_chart"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
 
         <EditText
             android:id="@+id/wallet_amount"

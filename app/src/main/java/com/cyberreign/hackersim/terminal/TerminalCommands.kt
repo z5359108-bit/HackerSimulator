@@ -42,6 +42,14 @@ object TerminalCommands {
             "probe" -> probe(args)
             "hack" -> hack(args)
             "download" -> download(args)
+            "connect" -> connect(args)
+            "exploit" -> HackerEngine.exploit(p())
+            "escalate" -> HackerEngine.escalate(p())
+            "loot" -> HackerEngine.loot(p())
+            "clean" -> sessionClean()
+            "disconnect" -> sessionDisconnect()
+            "status" -> status()
+            "botnet" -> botnet(args)
             "crack" -> crack()
             "firewall" -> firewall()
             "cover" -> cover()
@@ -76,8 +84,16 @@ object TerminalCommands {
         "  sysinfo              - sistem ozetin",
         "  scan                 - agi tara, hedefleri listele",
         "  probe <id>           - hedefi incele (sans hesabi)",
-        "  hack <id>            - hedefe siza",
-        "  download <id>        - hedefe siz + arsivi indir (ekstra odul)",
+        "  hack <id>            - hizli vuris (%45 ganimet, az risk)",
+        "  download <id>        - hizli vuris + arsiv kopya (ekstra odul)",
+        "  connect <id>         - DERIN OTURUM ac (tam ganimet havuzu, canli iz riski)",
+        "  exploit              - oturumda exploit dene (servis uyumu onemli)",
+        "  escalate             - sifreli db'de root hash kir",
+        "  loot                 - kok erisimi ile ganimet cek (iz artar)",
+        "  clean                - oturum izlerini sil",
+        "  disconnect           - oturumu kapat (kalan iz heat olur)",
+        "  status               - oturum + botnet durumu",
+        "  botnet recruit <id>  - ele gecirdigin sistemi zombi yap (BotnetKit)",
         "  crack                - sifre kirma mini oyunu (HashLok gerekir)",
         "  firewall             - guvenlik duvari mini oyunu",
         "  cover                - izlerini temizle (heat -)",
@@ -159,6 +175,48 @@ object TerminalCommands {
             AchievementEngine.checkAll(p())
         }
         return result.lines
+    }
+
+    private fun connect(args: List<String>): List<String> {
+        val t = resolveTarget(args.getOrNull(0)) ?: return listOf("kullanim: connect <id>")
+        val out = HackerEngine.connect(p(), t)
+        AchievementEngine.checkAll(p())
+        return out
+    }
+
+    private fun sessionClean(): List<String> = HackerEngine.clean(p())
+
+    private fun sessionDisconnect(): List<String> {
+        val out = HackerEngine.disconnect(p())
+        AchievementEngine.checkAll(p())
+        return out
+    }
+
+    private fun status(): List<String> {
+        val lines = mutableListOf<String>()
+        val s = HackerEngine.session
+        if (s == null) {
+            lines += ">> aktif oturum yok"
+        } else {
+            val t = ContentDB.target(s.targetId)
+            val bar = buildString { repeat(s.trace / 5) { append("#") }; repeat(20 - s.trace / 5) { append(".") } }
+            lines += "OTURUM: ${t?.name} (${s.targetId})"
+            lines += "  asama  : ${s.stage}${if (s.rooted) " [ROOT]" else ""}"
+            lines += "  ganimet: alinan ${Fmt.credits(s.looted)} / kalan ${Fmt.credits(s.lootLeft)}"
+            lines += "  iz     : [$bar] ${s.trace}/100 (tick basina ~${HackerEngine.traceRate(p(), t!!)})"
+            lines += "  komutlar: exploit${if (s.rooted) "" else "/escalate"} | loot | clean | disconnect"
+        }
+        lines += ""
+        lines += HackerEngine.botnetList(p())
+        return lines
+    }
+
+    private fun botnet(args: List<String>): List<String> {
+        return when (args.getOrNull(0)?.lowercase()) {
+            "recruit" -> HackerEngine.botnetRecruit(p(), args.getOrNull(1) ?: "")
+            "list", null, "status" -> HackerEngine.botnetList(p())
+            else -> listOf("kullanim: botnet [recruit <id>|list]")
+        }
     }
 
     private fun crack(): List<String> {
