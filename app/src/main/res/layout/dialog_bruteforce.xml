@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/panel_dark">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="HASHLOK - BRUTE FORCE"
+        android:textColor="@color/neon_green"
+        android:textStyle="bold"
+        android:textSize="16sp"/>
+
+    <TextView
+        android:id="@+id/bf_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_dim"
+        android:textSize="12sp"
+        android:layout_marginTop="8dp"/>
+
+    <EditText
+        android:id="@+id/bf_guess"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="tahmin"
+        android:inputType="text"
+        android:maxLength="4"
+        android:fontFamily="monospace"
+        android:textColor="@color/neon_green"
+        android:textColorHint="@color/text_dim"/>
+
+    <Button
+        android:id="@+id/bf_submit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="DENE"
+        android:backgroundTint="@color/panel_elevated"
+        android:textColor="@color/neon_green"/>
+</LinearLayout>

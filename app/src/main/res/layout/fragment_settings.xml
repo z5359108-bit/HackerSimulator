@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AYARLAR"
+            android:textColor="@color/neon_green"
+            android:textStyle="bold"
+            android:textSize="18sp"/>
+
+        <TextView
+            android:id="@+id/settings_info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_panel"
+            android:padding="12dp"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/text_dim"
+            android:textSize="12sp"/>
+
+        <Button
+            android:id="@+id/btn_rename"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="HANDLE DEĞİŞTİR"
+            android:backgroundTint="@color/panel_elevated"
+            android:textColor="@color/neon_green"/>
+
+        <Button
+            android:id="@+id/btn_export"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="KAYDI DIŞA AKTAR"
+            android:backgroundTint="@color/panel_elevated"
+            android:textColor="@color/neon_cyan"/>
+
+        <Button
+            android:id="@+id/btn_import"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="KAYIT YÜKLE"
+            android:backgroundTint="@color/panel_elevated"
+            android:textColor="@color/neon_cyan"/>
+
+        <Button
+            android:id="@+id/btn_reset"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="OYUNU SIFIRLA"
+            android:backgroundTint="@color/panel_elevated"
+            android:textColor="@color/neon_red"/>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CÜZDAN &amp; BANKA"
+            android:textColor="@color/neon_green"
+            android:textStyle="bold"
+            android:textSize="18sp"/>
+
+        <TextView
+            android:id="@+id/wallet_balance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_panel"
+            android:padding="12dp"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="BTC GRAFİĞİ"
+            android:textColor="@color/neon_green"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp"/>
+
+        <com.cyberreign.hackersim.ui.BtcChartView
+            android:id="@+id/btc_chart"
+            android:layout_width="match_parent"
+            android:layout_height="140dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_panel"/>
+
+        <TextView
+            android:id="@+id/wallet_btc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:textColor="@color/neon_cyan"
+            android:textSize="12sp"/>
+
+        <EditText
+            android:id="@+id/wallet_amount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="miktar (₵)"
+            android:inputType="number"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_dim"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btn_deposit" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="3dp" android:text="YATIR" android:backgroundTint="@color/panel_elevated" android:textColor="@color/neon_green"/>
+            <Button android:id="@+id/btn_withdraw" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:text="ÇEK" android:backgroundTint="@color/panel_elevated" android:textColor="@color/neon_green"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="6dp">
+            <Button android:id="@+id/btn_loan" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="3dp" android:text="KREDİ" android:backgroundTint="@color/panel_elevated" android:textColor="@color/neon_amber"/>
+            <Button android:id="@+id/btn_repay" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:text="ÖDE" android:backgroundTint="@color/panel_elevated" android:textColor="@color/neon_amber"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="6dp">
+            <Button android:id="@+id/btn_buy_btc" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginEnd="3dp" android:text="BTC AL" android:backgroundTint="@color/panel_elevated" android:textColor="@color/neon_cyan"/>
+            <Button android:id="@+id/btn_sell_btc" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:text="BTC SAT" android:backgroundTint="@color/panel_elevated" android:textColor="@color/neon_cyan"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

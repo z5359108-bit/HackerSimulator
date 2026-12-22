@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CYBERREIGN KONTROL PANELİ"
+            android:textColor="@color/neon_green"
+            android:textStyle="bold"
+            android:textSize="18sp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_panel"
+            android:padding="12dp"
+            android:layout_marginTop="10dp">
+
+            <TextView android:id="@+id/dash_level" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/dash_xp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp"/>
+            <TextView android:id="@+id/dash_heat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/neon_amber" android:textSize="12sp" android:layout_marginTop="6dp"/>
+            <TextView android:id="@+id/dash_power" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/neon_cyan" android:textSize="12sp"/>
+            <TextView android:id="@+id/dash_stats" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp"/>
+            <TextView android:id="@+id/dash_btc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/neon_cyan" android:textSize="12sp"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="GÖREV DURUMU"
+            android:textColor="@color/neon_green"
+            android:textStyle="bold"
+            android:layout_marginTop="14dp"/>
+
+        <TextView
+            android:id="@+id/dash_mission"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_panel"
+            android:padding="12dp"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SON OLAYLAR"
+            android:textColor="@color/neon_green"
+            android:textStyle="bold"
+            android:layout_marginTop="14dp"/>
+
+        <TextView
+            android:id="@+id/dash_recent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_panel"
+            android:padding="12dp"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/text_dim"
+            android:textSize="11sp"/>
+
+        <Button
+            android:id="@+id/btn_terminal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="TERMINALİ AÇ"
+            android:backgroundTint="@color/panel_elevated"
+            android:textColor="@color/neon_green"/>
+
+        <GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:layout_marginTop="6dp">
+
+            <Button android:id="@+id/btn_shop" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:layout_marginEnd="3dp" android:text="MAĞAZA" android:backgroundTint="@color/panel_elevated" android:textColor="@color/neon_cyan"/>
+            <Button android:id="@+id/btn_skills" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:layout_marginStart="3dp" android:text="YETENEKLER" android:backgroundTint="@color/panel_elevated" android:textColor="@color/neon_cyan"/>
+            <Button android:id="@+id/btn_achievements" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_marginEnd="3dp" android:text="BAŞARIMLAR" android:backgroundTint="@color/panel_elevated" android:textColor="@color/neon_cyan"/>
+            <Button android:id="@+id/btn_settings" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:layout_marginStart="3dp" android:text="AYARLAR" android:backgroundTint="@color/panel_elevated" android:textColor="@color/neon_cyan"/>
+        </GridLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#0A0E14</color>
+    <color name="panel_dark">#111820</color>
+    <color name="panel_elevated">#1A2330</color>
+    <color name="neon_green">#00FF9C</color>
+    <color name="neon_cyan">#00D4FF</color>
+    <color name="neon_red">#FF4757</color>
+    <color name="neon_amber">#FFB020</color>
+    <color name="text_primary">#E6EDF3</color>
+    <color name="text_dim">#8B98A5</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+</resources>
