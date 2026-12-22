@@ -21,6 +21,7 @@ class MissionAdapter(
         val title: TextView = v.findViewById(R.id.mission_title)
         val desc: TextView = v.findViewById(R.id.mission_desc)
         val meta: TextView = v.findViewById(R.id.mission_meta)
+        val state: TextView = v.findViewById(R.id.mission_state)
         val btn: Button = v.findViewById(R.id.btn_accept)
     }
 
@@ -33,9 +34,19 @@ class MissionAdapter(
         val m = items[position]
         val p = GameRepository.state
         val state = MissionEngine.missionState(p, m)
-        holder.title.text = "${if (m.story) "Bölüm ${m.chapter}: " else ""}${m.title} [$state]"
+        holder.title.text = "${if (m.story) "Bölüm ${m.chapter}: " else ""}${m.title}"
         holder.desc.text = m.desc
         holder.meta.text = "ödül: ${Fmt.credits(m.reward)} | xp: ${m.xp}"
+        holder.state.text = state
+        val done = state == "TAMAMLANDI"
+        holder.state.setBackgroundResource(
+            if (done) R.drawable.bg_chip_amber else R.drawable.bg_chip_green
+        )
+        holder.state.setTextColor(
+            androidx.core.content.ContextCompat.getColor(
+                holder.state.context, if (done) R.color.neon_amber else R.color.neon_green
+            )
+        )
         holder.btn.isEnabled = state == "AÇIK" && p.activeMission == null
         holder.btn.setOnClickListener { onAction(m, "accept") }
     }

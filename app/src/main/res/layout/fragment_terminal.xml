@@ -3,35 +3,66 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="8dp">
+    android:padding="12dp">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/terminal_output"
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/title_terminal"
+        android:textAppearance="@style/TextAppearance.CyberReign.ScreenTitle"/>
+
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:layout_marginTop="10dp"
         android:background="@drawable/bg_terminal"
-        android:padding="8dp"/>
+        android:padding="10dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/terminal_output"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never"
+            android:scrollbars="vertical"/>
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="6dp"
-        android:gravity="center_vertical">
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_edit_dark"
+        android:paddingLeft="12dp"
+        android:paddingRight="6dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="root@cr:~#"
+            android:textColor="@color/neon_green_dim"
+            android:textSize="12sp"
+            android:fontFamily="@font/jetbrains_mono"/>
 
         <EditText
             android:id="@+id/terminal_input"
             android:layout_width="0dp"
             android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:hint="komut gir (help)"
+            android:layout_height="44dp"
+            android:background="@android:color/transparent"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:textColor="@color/neon_green"
+            android:textSize="12sp"
+            android:fontFamily="@font/jetbrains_mono"
+            android:textColorHint="@color/text_faint"
+            android:hint="komut gir..."
             android:imeOptions="actionSend"
             android:inputType="text"
-            android:maxLines="1"
-            android:textColor="@color/neon_green"
-            android:textColorHint="@color/text_dim"
-            android:fontFamily="monospace"/>
+            android:maxLines="1"/>
 
         <TextView
             android:id="@+id/terminal_send"
@@ -39,7 +70,10 @@
             android:layout_height="wrap_content"
             android:padding="10dp"
             android:text="GÖNDER"
-            android:textColor="@color/neon_green"
-            android:textStyle="bold"/>
+            android:textColor="@color/neon_cyan"
+            android:textSize="12sp"
+            android:fontFamily="@font/jetbrains_mono"
+            android:textStyle="bold"
+            android:background="?attr/selectableItemBackgroundBorderless"/>
     </LinearLayout>
 </LinearLayout>

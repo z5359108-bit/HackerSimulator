@@ -3,7 +3,9 @@
     android:id="@+id/item_log_text"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:fontFamily="monospace"
-    android:textColor="@color/neon_green"
-    android:textSize="11sp"
-    android:paddingBottom="2dp"/>
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp"
+    android:fontFamily="@font/jetbrains_mono"
+    android:textSize="12sp"
+    android:lineSpacingMultiplier="1.2"
+    android:textColor="@color/neon_green"/>

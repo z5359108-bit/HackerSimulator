@@ -3,28 +3,21 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="16dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="GÖREV PANELİ"
-        android:textColor="@color/neon_green"
-        android:textStyle="bold"
-        android:textSize="18sp"/>
+        android:text="@string/title_missions"
+        android:textAppearance="@style/TextAppearance.CyberReign.ScreenTitle"/>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/missions_recycler"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="8dp"/>
-
-    <Button
-        android:id="@+id/btn_abort"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="AKTİF GÖREVİ BIRAK"
-        android:backgroundTint="@color/panel_elevated"
-        android:textColor="@color/neon_red"/>
+        android:layout_marginTop="10dp"
+        android:overScrollMode="never"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"/>
 </LinearLayout>

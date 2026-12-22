@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.cyberreign.hackersim.MainActivity
@@ -71,6 +72,10 @@ class DashboardFragment : Fragment() {
             "Sızma: ${p.hacksSucceeded}/${p.hacksAttempted} | Gün: ${p.daysSurvived} | Toplam: ${Fmt.credits(p.totalEarned)}"
         view.findViewById<TextView>(R.id.dash_btc).text =
             "BTC: ${Fmt.btc(p.btc)} @ ${Fmt.price(Economy.btcPrice)}"
+
+        view.findViewById<ProgressBar>(R.id.dash_heat_bar)?.progress = p.heat
+        view.findViewById<View>(R.id.dash_hint_card)?.visibility =
+            if (p.hacksAttempted == 0) View.VISIBLE else View.GONE
 
         val active = p.activeMission?.let { ContentDB.mission(it) }
         val missionText = if (active != null) {
