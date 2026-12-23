@@ -32,6 +32,7 @@
             <LinearLayout style="@style/StatCell">
                 <TextView style="@style/TextAppearance.CyberReign.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="XP"/>
                 <TextView android:id="@+id/dash_xp" style="@style/TextAppearance.CyberReign.Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="0/100"/>
+                <TextView android:id="@+id/dash_xp_sub" style="@style/TextAppearance.CyberReign.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textAllCaps="false" android:letterSpacing="0.02" android:text="puan: 0"/>
             </LinearLayout>
         </LinearLayout>
 
@@ -48,7 +49,8 @@
 
             <LinearLayout style="@style/StatCell">
                 <TextView style="@style/TextAppearance.CyberReign.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BTC"/>
-                <TextView android:id="@+id/dash_btc" style="@style/TextAppearance.CyberReign.Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/neon_amber" android:text="0"/>
+                <TextView android:id="@+id/dash_btc" style="@style/TextAppearance.CyberReign.Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/neon_amber" android:text="₿ 0"/>
+                <TextView android:id="@+id/dash_btc_sub" style="@style/TextAppearance.CyberReign.Label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textAllCaps="false" android:letterSpacing="0.02" android:text="≈ ₡ 0"/>
             </LinearLayout>
         </LinearLayout>
 

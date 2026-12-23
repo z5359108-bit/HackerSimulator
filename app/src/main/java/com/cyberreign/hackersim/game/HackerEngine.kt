@@ -24,7 +24,9 @@ data class Session(
     var failCount: Int,
     var lootLeft: Long,
     var looted: Long,
-    var cleaned: Boolean
+    var cleaned: Boolean,
+    var fwBypassed: Boolean = false,
+    var hashCracked: Boolean = false
 )
 
 object HackerEngine {
@@ -238,6 +240,23 @@ object HackerEngine {
         chance = chance.coerceIn(0.10, 0.92)
 
         val lines = mutableListOf<String>()
+        if (s.fwBypassed) {
+            s.fwBypassed = false
+            s.stage = "ERİŞİM"
+            s.failCount = 0
+            s.trace += 4
+            lines += ">> güvenlik duvarı bypass'ı devrede — exploit iz bırakarak geçti"
+            if (t.encrypted) {
+                lines += ">> veritabanı şifreli [0x${"%08x".format(rng.nextInt())}]"
+                lines += ">> sırada: escalate (root şifresini kırmak için cracker gerekir)"
+            } else {
+                s.rooted = true
+                s.stage = "KÖK"
+                lines += ">> kök kabuğu alındı (root@${t.ip})"
+                lines += ">> sırada: loot ile ganimeti çek, clean ile izleri sil"
+            }
+            return lines
+        }
         lines += ">> exploit dağıtılıyor (${if (matched) "servis uyumu iyi" else "servis uyumu zayıf"}) | şans: ${Fmt.pct(chance)}"
         return if (rng.nextDouble() < chance) {
             s.stage = "ERİŞİM"
@@ -280,6 +299,17 @@ object HackerEngine {
         var chance = 0.45 + SkillTree.crackBonus(p) + (if (rainbow) 0.2 else 0.0) +
                 Device.stats(p).gpuPower * 0.02
         chance = chance.coerceIn(0.15, 0.95)
+        if (s.hashCracked) {
+            s.hashCracked = false
+            s.rooted = true
+            s.stage = "KÖK"
+            s.trace += 3
+            p.crackedPasswords++
+            return listOf(
+                ">> mini kırma oturumundaki tabela ele geçti — hash tablosu doğrudan çözüldü!",
+                ">> root kimlik bilgileri alındı. tam erişim: loot ve clean hazır."
+            )
+        }
         return if (rng.nextDouble() < chance) {
             s.rooted = true
             s.stage = "KÖK"

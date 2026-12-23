@@ -62,17 +62,31 @@ class DashboardFragment : Fragment() {
         val view = view ?: return
         val p = GameRepository.state
 
-        view.findViewById<TextView>(R.id.dash_level).text = "Seviye ${p.level}"
+        view.findViewById<TextView>(R.id.dash_level).text = "${p.level}"
         view.findViewById<TextView>(R.id.dash_xp).text =
-            "XP ${p.xp}/${100L * p.level * p.level} | yetenek puanı: ${p.skillPoints}"
+            "${p.xp}/${100L * p.level * p.level}"
+        view.findViewById<TextView>(R.id.dash_xp_sub).text =
+            "yetenek puanı: ${p.skillPoints}"
         view.findViewById<TextView>(R.id.dash_heat).text =
             "HEAT: ${p.heat}/100 [${TraceSystem.heatLabel(p.heat)}]"
+        view.findViewById<TextView>(R.id.dash_heat).setTextColor(
+            androidx.core.content.ContextCompat.getColor(
+                view.context,
+                when {
+                    p.heat >= 70 -> R.color.neon_red
+                    p.heat >= 45 -> R.color.neon_amber
+                    else -> R.color.neon_amber
+                }
+            )
+        )
         view.findViewById<TextView>(R.id.dash_power).text =
-            "Hack Gücü: ${Device.hackPower(p)} | Gizlilik: ${Device.stealthScore(p)}"
+            "${Device.hackPower(p)} / ${Device.stealthScore(p)}"
         view.findViewById<TextView>(R.id.dash_stats).text =
             "Sızma: ${p.hacksSucceeded}/${p.hacksAttempted} | Gün: ${p.daysSurvived} | Toplam: ${Fmt.credits(p.totalEarned)}"
         view.findViewById<TextView>(R.id.dash_btc).text =
-            "BTC: ${Fmt.btc(p.btc)} @ ${Fmt.price(Economy.btcPrice)}"
+            "₿ ${Fmt.btc(p.btc)}"
+        view.findViewById<TextView>(R.id.dash_btc_sub).text =
+            "≈ ${Fmt.price(Economy.btcPrice)}"
 
         view.findViewById<ProgressBar>(R.id.dash_heat_bar)?.progress = p.heat
         view.findViewById<View>(R.id.dash_hint_card)?.visibility =
