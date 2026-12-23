@@ -5,6 +5,7 @@ import org.json.JSONObject
 
 data class PlayerState(
     var handle: String = "ghost_0x00",
+    var archetype: String = "balanced",
     var level: Int = 1,
     var xp: Long = 0,
     var skillPoints: Int = 3,
@@ -47,6 +48,7 @@ data class PlayerState(
     fun toJournal(): JSONObject {
         val o = JSONObject()
         o.put("handle", handle)
+        o.put("archetype", archetype)
         o.put("level", level)
         o.put("xp", xp)
         o.put("skillPoints", skillPoints)
@@ -85,6 +87,7 @@ data class PlayerState(
         fun fromJournal(o: JSONObject): PlayerState {
             val p = PlayerState()
             p.handle = o.optString("handle", p.handle)
+            p.archetype = o.optString("archetype", "balanced")
             p.level = o.optInt("level", 1)
             p.xp = o.optLong("xp", 0)
             p.skillPoints = o.optInt("skillPoints", 3)

@@ -24,7 +24,7 @@ class SettingsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         view.findViewById<TextView>(R.id.settings_info).text =
-            "CyberReign: Hacker Simulator v1.0.0\nKurgusal bir hacking oyunudur; hiçbir gerçek sistemle bağlantısı yoktur.\n\nKayıt: otomatik (her tick)\nHandle: ${GameRepository.state.handle}"
+            "CyberReign: Hacker Simulator v1.3.0\nKurgusal bir hacking oyunudur; hiçbir gerçek sistemle bağlantısı yoktur.\n\nKayıt: otomatik (her tick)\nHandle: ${GameRepository.state.handle}"
 
         view.findViewById<Button>(R.id.btn_rename).setOnClickListener {
             val input = EditText(requireContext()).apply {
@@ -84,6 +84,14 @@ class SettingsFragment : Fragment() {
                     EventLog.clear()
                     EventLog.add("SYS", "Yeni kimlik: ghost_0x00")
                     Toast.makeText(requireContext(), "Oyun sıfırlandı", Toast.LENGTH_SHORT).show()
+                    val intent = android.content.Intent(
+                        requireContext(),
+                        com.cyberreign.hackersim.LoginActivity::class.java
+                    )
+                    intent.flags = android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
+                            android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    startActivity(intent)
+                    requireActivity().finish()
                 }
                 .setNegativeButton("İptal", null)
                 .show()

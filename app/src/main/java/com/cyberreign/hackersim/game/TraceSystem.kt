@@ -15,8 +15,9 @@ object TraceSystem {
     const val RAID_THRESHOLD = 100
 
     fun addHeat(p: PlayerState, raw: Int): Int {
-        val reduced = (raw * SkillTree.heatMultiplier(p) * (1.0 - Device.stealthScore(p) * 0.01))
-            .toInt().coerceAtLeast(1)
+        var factor = SkillTree.heatMultiplier(p) * (1.0 - Device.stealthScore(p) * 0.01)
+        if (p.archetype == "phantom") factor *= 0.9
+        val reduced = (raw * factor).toInt().coerceAtLeast(1)
         p.heat = (p.heat + reduced).coerceAtMost(150)
         return reduced
     }

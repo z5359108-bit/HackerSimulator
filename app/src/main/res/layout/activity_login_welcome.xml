@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:paddingLeft="24dp"
+    android:paddingRight="24dp">
+
+    <ImageView
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:src="@drawable/ic_logo"
+        android:contentDescription="@string/app_name"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="CYBERREIGN"
+        android:fontFamily="@font/jetbrains_mono"
+        android:textStyle="bold"
+        android:textSize="26sp"
+        android:letterSpacing="0.28"
+        android:textColor="@color/neon_green"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="KAYITLI OTURUM BULUNDU"
+        android:fontFamily="@font/jetbrains_mono"
+        android:textSize="10sp"
+        android:letterSpacing="0.18"
+        android:textColor="@color/text_dim"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="28dp"
+        android:padding="16dp"
+        android:background="@drawable/bg_panel">
+
+        <TextView
+            android:id="@+id/welcome_handle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/jetbrains_mono"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:textColor="@color/neon_green"
+            android:text="ghost_0x00"/>
+
+        <TextView
+            android:id="@+id/welcome_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textAppearance="@style/TextAppearance.CyberReign.Body"
+            android:lineSpacingMultiplier="1.3"
+            android:text="Seviye 1 | Toplam ₡ 0"/>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_continue"
+        style="@style/Widget.CyberReign.Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="18dp"
+        android:text="BAĞLAN"/>
+
+    <Button
+        android:id="@+id/btn_new_identity"
+        style="@style/Widget.CyberReign.Button.Ghost"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="8dp"
+        android:text="YENİ KİMLİK OLUŞTUR"/>
+</LinearLayout>

@@ -38,8 +38,8 @@ object GameRepository {
         saveManager?.save(state, meta)
     }
 
-    fun reset(newHandle: String) {
-        state = PlayerState(handle = newHandle)
+    fun reset(newHandle: String, archetype: String = "balanced") {
+        state = PlayerState(handle = newHandle, archetype = archetype)
         meta = JSONObject()
         persist()
         notifyChanged()

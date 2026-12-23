@@ -68,7 +68,9 @@ object HackerEngine {
     fun probe(p: PlayerState, t: TargetDef): List<String> {
         val lines = mutableListOf<String>()
         val hasScanner = p.ownedSoftware.contains("sw_portscanner")
-        addIntel(p, t.id, if (hasScanner) 35 else 20)
+        var gain = if (hasScanner) 35 else 20
+        if (p.archetype == "analyst") gain += 10
+        addIntel(p, t.id, gain)
         val i = intel(p, t.id)
         lines += ">> PortRecon baslatildi: ${t.host}"
         lines += "   OS tespiti : ${if (i >= 25) t.os else "? (daha fazla tarama gerekli)"}"

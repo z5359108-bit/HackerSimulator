@@ -43,11 +43,12 @@ object Device {
 
     fun hackPower(p: PlayerState): Int {
         val s = stats(p)
-        return s.cpuPower + s.ramPower + s.gpuPower / 2 + s.exploitPower * 2
+        val base = s.cpuPower + s.ramPower + s.gpuPower / 2 + s.exploitPower * 2
+        return base + if (p.archetype == "breacher") 2 else 0
     }
 
     fun stealthScore(p: PlayerState): Int {
         val s = stats(p)
-        return s.netPower + s.stealthPower
+        return s.netPower + s.stealthPower + if (p.archetype == "phantom") 2 else 0
     }
 }
