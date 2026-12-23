@@ -80,41 +80,35 @@ object TerminalCommands {
     }
 
     private fun help(): List<String> = listOf(
-        "KOMUTLAR:",
-        "  sysinfo              - sistem ozetin",
-        "  scan                 - agi tara, hedefleri listele",
-        "  probe <id>           - hedefi incele (sans hesabi)",
-        "  hack <id>            - hizli vuris (%45 ganimet, az risk)",
-        "  download <id>        - hizli vuris + arsiv kopya (ekstra odul)",
-        "  connect <id>         - DERIN OTURUM ac (tam ganimet havuzu, canli iz riski)",
-        "  exploit              - oturumda exploit dene (servis uyumu onemli)",
-        "  escalate             - sifreli db'de root hash kir",
-        "  loot                 - kok erisimi ile ganimet cek (iz artar)",
-        "  clean                - oturum izlerini sil",
-        "  disconnect           - oturumu kapat (kalan iz heat olur)",
-        "  status               - oturum + botnet durumu",
-        "  botnet recruit <id>  - ele gecirdigin sistemi zombi yap (BotnetKit)",
-        "  crack                - sifre kirma mini oyunu (HashLok gerekir)",
-        "  firewall             - guvenlik duvari mini oyunu",
-        "  cover                - izlerini temizle (heat -)",
-        "  trace                - heat durumun",
-        "  shop <hw|sw>         - magazayi listele",
-        "  buy <id>             - esya satin al",
-        "  skills               - yetenek agacin",
-        "  upgrade <id>         - yetenek yukselt",
-        "  missions             - gorevler",
-        "  story                - hikaye bolumleri",
-        "  accept <id>          - gorev kabul et",
-        "  abort                - aktif gorevi birak",
-        "  balance              - cuzdan",
-        "  deposit/withdraw <n> - banka islemleri",
-        "  loan/repay <n>       - kredi islemleri",
-        "  btc buy|sell <miktar>- bitcoin al/sat",
-        "  jobs / work          - meşru isler",
-        "  achievements         - basarimlar",
-        "  log                  - olay gunlugu",
-        "  save                 - kaydet",
-        "  clear                - ekran temizle"
+        "KOMUT REFERANSI:",
+        "  sysinfo               - operasyon profili",
+        "  scan                  - ag yuzey taramasi",
+        "  probe <id>            - ana bilgisayari derin incele (OS/servis/surum)",
+        "  hack <id>             - hizli vurus: %45 ganimet, dusuk iz",
+        "  download <id>         - hizli vurus + arsiv kopyalama",
+        "  connect <id>          - derin oturum ac (tam ganimet havuzu, canli iz)",
+        "  exploit               - oturumda exploit dagit (servis uyumu onemli)",
+        "  escalate              - sifreli DB'de root hash kir",
+        "  loot                  - kok erisimiyle ganimet cek (iz artar)",
+        "  clean                 - oturum izlerini temizle",
+        "  disconnect            - oturumu kapat (kalan iz heat'e doner)",
+        "  status                - oturum ve botnet durumu",
+        "  botnet recruit <id>   - ele gecirilen sistemi zombiye cevir (BotnetCore)",
+        "  crack                 - parola kirma modulu (HashForge gerekir)",
+        "  firewall              - guvenlik duvari by-pass modulu",
+        "  cover                 - log imzalarini temizle (heat -)",
+        "  trace                 - heat durumu",
+        "  shop <hw|sw>          - saglayici katalogu",
+        "  buy <id>              - edinim",
+        "  skills / upgrade <id> - yetenek yonetimi",
+        "  missions / story      - is havuzu ve hikâye hatti",
+        "  accept <id>/abort     - is kabul/birak",
+        "  balance               - mali durum",
+        "  deposit/withdraw/loan/repay <n> - banka",
+        "  btc buy|sell <miktar> - kripto",
+        "  jobs / work           - meşru gelir",
+        "  achievements / log    - kayitlar",
+        "  save / clear          - oturum yonetimi"
     )
 
     private fun sysinfo(): List<String> {
@@ -140,14 +134,15 @@ object TerminalCommands {
     )
 
     private fun scan(): List<String> {
-        val lines = mutableListOf(">> ag taranıyor...")
+        val lines = mutableListOf(">> Ag taramasi tamamlandi — ${ContentDB.targets.size} ana bilgisayar")
+        lines += "HOST                          SEC   EXPLOIT-GATE       STATUS"
         ContentDB.targets.forEach { t ->
             val known = p().breached.contains(t.id)
-            val tag = if (known) " [ELE GECIRILDI]" else ""
-            val exploit = t.minExploit?.let { ContentDB.software(it)?.name } ?: "acik"
-            lines += "  ${t.id.padEnd(10)} ${t.name.padEnd(30)} guv:${t.security}/10 exploit:$exploit$tag"
+            val exploit = t.minExploit?.let { ContentDB.software(it)?.name } ?: "-"
+            lines += "  " + t.host.padEnd(28) + ("${t.security}/10").padEnd(6) +
+                    exploit.padEnd(18) + (if (known) "PWNED" else "-")
         }
-        lines += ">> ${ContentDB.targets.size} hedef bulundu. probe <id> ile incele."
+        lines += ">> detay icin: probe <id>"
         AchievementEngine.checkAll(p())
         return lines
     }

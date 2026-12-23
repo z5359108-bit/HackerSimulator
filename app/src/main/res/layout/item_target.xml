@@ -82,7 +82,7 @@
             style="@style/Widget.CyberReign.Button.Ghost"
             android:layout_width="0dp"
             android:layout_weight="1"
-            android:layout_height="wrap_content"
+            android:layout_height="46dp"
             android:layout_marginRight="4dp"
             android:text="TARA"/>
 
@@ -91,7 +91,7 @@
             style="@style/Widget.CyberReign.Button.Ghost"
             android:layout_width="0dp"
             android:layout_weight="1"
-            android:layout_height="wrap_content"
+            android:layout_height="46dp"
             android:layout_marginLeft="2dp"
             android:layout_marginRight="2dp"
             android:text="BAĞLAN"/>
@@ -101,7 +101,7 @@
             style="@style/Widget.CyberReign.Button.Primary"
             android:layout_width="0dp"
             android:layout_weight="1"
-            android:layout_height="wrap_content"
+            android:layout_height="46dp"
             android:layout_marginLeft="4dp"
             android:text="HIZLI VUR"/>
     </LinearLayout>

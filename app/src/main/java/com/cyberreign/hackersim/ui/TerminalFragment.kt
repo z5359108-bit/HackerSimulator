@@ -97,7 +97,7 @@ class TerminalFragment : Fragment() {
         if (text.isBlank()) return
         TerminalParser.pushHistory(text)
         historyIndex = -1
-        appendLines(listOf("ghost@cyberreign:~$ $text"))
+        appendLines(listOf("root@ops:~$ $text"))
         val out = TerminalCommands.execute(text)
         if (out.isNotEmpty()) appendLines(out)
     }

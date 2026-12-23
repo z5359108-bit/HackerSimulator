@@ -68,28 +68,34 @@ object HackerEngine {
         val hasScanner = p.ownedSoftware.contains("sw_portscanner")
         addIntel(p, t.id, if (hasScanner) 35 else 20)
         val i = intel(p, t.id)
-        lines += ">> ${t.name} (${t.ip}) taranıyor... intel %$i"
+        lines += ">> PortRecon baslatildi: ${t.host}"
+        lines += "   OS tespiti : ${if (i >= 25) t.os else "? (daha fazla tarama gerekli)"}"
         if (i >= 40 || hasScanner) {
-            lines += "portlar: " + t.services.joinToString(" ") { svc ->
-                val port = when (svc) {
-                    "ssh" -> "22/ssh"; "http" -> "80/http"; "db" -> "3306/mysql"
-                    "rdp" -> "3389/rdp"; "voip" -> "5060/sip"; "scada" -> "20000/scada"
-                    else -> "1900/udp-iot"
-                }
-                port
+            lines += "PORT       STATE     SERVICE   VERSION"
+            t.banners.forEach { b ->
+                val parts = b.trim().split(Regex("\\s+"), limit = 2)
+                val port = parts.getOrNull(0) ?: b
+                val rest = parts.getOrNull(1) ?: ""
+                val rparts = rest.split(Regex("\\s+"), limit = 2)
+                val svc = rparts.getOrNull(0) ?: ""
+                val ver = rparts.getOrNull(1) ?: ""
+                val state = if (svc == "filtered") "filtered" else "open"
+                lines += "   " + port.padEnd(10) + state.padEnd(10) + svc.padEnd(10) + ver
             }
         } else {
-            lines += "portlar: ? (daha fazla intel için tekrar tara, PortKesici satın al)"
+            lines += "PORT       STATE     SERVICE   VERSION"
+            lines += "   (yuzey taramasi yetersiz — PortRecon satin al veya tekrar tara)"
         }
-        lines += "güvenlik seviyesi: ${t.security}/10${if (t.encrypted) " [ŞİFRELİ DB]" else ""}"
+        lines += "   guvenlik  : ${t.security}/10${if (t.encrypted) "  | DB sifreli" else ""}"
         if (i >= 60) {
-            lines += "tahmini ganimet havuzu: ${Fmt.credits(t.lootMin)}-${Fmt.credits(t.lootMax)}"
+            lines += "   ganimet   : ${Fmt.credits(t.lootMin)} - ${Fmt.credits(t.lootMax)}"
         }
         val exploitNeeded = t.minExploit?.let { ContentDB.software(it)?.name }
-        lines += if (exploitNeeded != null) "gerekli exploit: $exploitNeeded" else "gerekli exploit: yok"
-        if (i >= 30) lines += "tahmini başarı şansı: ${Fmt.pct(successChance(p, t))}"
-        if (!hasExploitFor(p, t)) lines += "!! UYARI: uygun exploit yok, saldırı anlamsız olur"
-        else if (!exploitMatches(p, t)) lines += "!! UYARI: exploit'in bu servislere etkisi düşük (eski nesil)"
+        lines += "   exploit   : ${exploitNeeded ?: "gerekli degil"}"
+        if (i >= 30) lines += "   basari    : ${Fmt.pct(successChance(p, t))}"
+        if (!hasExploitFor(p, t)) lines += "!! UYARI: gerekli exploit yok — saldiri anlamsiz olur"
+        else if (!exploitMatches(p, t)) lines += "!! UYARI: exploit bu servis kategorilerinde zayif"
+        lines += ">> istihbarat: %$i"
         return lines
     }
 
@@ -102,7 +108,7 @@ object HackerEngine {
         val lines = mutableListOf<String>()
         p.hacksAttempted++
         lines += ">> hızlı vuruş başlıyor: ${t.ip} ..."
-        lines += ">> ${t.flavor}"
+        lines += ">> ${t.note}"
 
         if (!hasExploitFor(p, t)) {
             val needed = t.minExploit?.let { ContentDB.software(it)?.name } ?: "exploit"
@@ -183,7 +189,7 @@ object HackerEngine {
         val proxy = if (p.ownedSoftware.contains("sw_stealth_proxy")) " | HayaletProxy aktif" else ""
         return listOf(
             ">> oturum açılıyor: ${t.ip}",
-            ">> ${t.flavor}",
+            ">> ${t.note}",
             ">> servisler: ${t.services.joinToString(", ")}",
             ">> gizli kanal kuruldu (iz hızı: tick başına ~${traceRate(p, t)})$proxy",
             ">> sırada: exploit çalıştır. (komutlar: status, exploit, loot, clean, disconnect)"

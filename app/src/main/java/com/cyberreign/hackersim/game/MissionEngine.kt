@@ -63,8 +63,8 @@ object MissionEngine {
         if (m.story) {
             p.storyChapter = m.chapter
             message += when (m.chapter) {
-                4 -> " | AĞ İÇİNDE: yeni bir ses, 'Koleksiyoncu' ile tanış"
-                8 -> " | HİKÂYE SONU: Koleksiyoncu mahvoldu. CyberReign şimdi senin."
+                4 -> " | AĞ İÇİNDE: Fenn'in üst yönetimi 'Miras' operasyonunu başlattı"
+                8 -> " | HİKÂYE SONU: Miras devralındı. Ağdaki sıralaman değişti."
                 else -> " | bölüm ${m.chapter}/8 tamamlandı"
             }
         }

@@ -88,7 +88,7 @@
                 style="@style/Widget.CyberReign.Button.Primary"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="46dp"
                 android:layout_marginRight="3dp"
                 android:text="EXPLOIT"/>
 
@@ -97,7 +97,7 @@
                 style="@style/Widget.CyberReign.Button.Primary"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="46dp"
                 android:layout_marginLeft="3dp"
                 android:layout_marginRight="3dp"
                 android:text="GANİMET"/>
@@ -107,7 +107,7 @@
                 style="@style/Widget.CyberReign.Button.Ghost"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="46dp"
                 android:layout_marginLeft="3dp"
                 android:layout_marginRight="3dp"
                 android:text="TEMİZLE"/>
@@ -117,7 +117,7 @@
                 style="@style/Widget.CyberReign.Button.Danger"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="46dp"
                 android:layout_marginLeft="3dp"
                 android:text="ÇIK"/>
         </LinearLayout>

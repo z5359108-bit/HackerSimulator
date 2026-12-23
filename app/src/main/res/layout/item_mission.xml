@@ -67,7 +67,7 @@
             style="@style/Widget.CyberReign.Button.Primary"
             android:layout_width="wrap_content"
             android:minWidth="110dp"
-            android:layout_height="wrap_content"
+            android:layout_height="46dp"
             android:text="KABUL ET"/>
     </LinearLayout>
 </LinearLayout>

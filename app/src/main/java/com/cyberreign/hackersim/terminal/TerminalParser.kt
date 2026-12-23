@@ -15,14 +15,14 @@ object TerminalParser {
         input.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
 
     fun banner(): List<String> = listOf(
-        "   ______      __     ______",
-        "  / ____/_  __/ /_   / ____/___  _________ _",
-        " / /   / / / / __/  / /   / __ \\/ ___/ __ `/",
-        "/ /___/ /_/ / /_   / /___/ /_/ / /  / /_/ /",
-        "\\____/\\__,_/\\__/   \\____/\\____/_/   \\__,_/",
+        "CyberReign Operations Shell v2.0",
+        "--------------------------------",
+        "oturum : ghost@ops",
+        "rol    : bagimsiz ag operasyonu",
+        "not    : bu ortam kurgusal bir simülasyondur;",
+        "         tum ana bilgisayarlar ve veriler hayalidir.",
         "",
-        "CyberReign Terminal v1.0 - komutlar icin 'help' yaz",
-        "IP'ler ve sistemler bu oyunda kurgusaldır.",
+        "komut listesi icin: help",
         ""
     )
 }

@@ -185,11 +185,11 @@
             android:columnCount="2"
             android:useDefaultMargins="true">
 
-            <Button android:id="@+id/btn_terminal" style="@style/Widget.CyberReign.Button.Primary" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:text="Terminal"/>
-            <Button android:id="@+id/btn_shop" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:text="Mağaza"/>
-            <Button android:id="@+id/btn_skills" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:text="Yetenekler"/>
-            <Button android:id="@+id/btn_achievements" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="wrap_content" android:text="Başarımlar"/>
-            <Button android:id="@+id/btn_settings" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="match_parent" android:layout_columnSpan="2" android:layout_height="wrap_content" android:text="Ayarlar"/>
+            <Button android:id="@+id/btn_terminal" style="@style/Widget.CyberReign.Button.Primary" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="46dp" android:text="Terminal"/>
+            <Button android:id="@+id/btn_shop" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="46dp" android:text="Mağaza"/>
+            <Button android:id="@+id/btn_skills" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="46dp" android:text="Yetenekler"/>
+            <Button android:id="@+id/btn_achievements" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_columnWeight="1" android:layout_height="46dp" android:text="Başarımlar"/>
+            <Button android:id="@+id/btn_settings" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="match_parent" android:layout_columnSpan="2" android:layout_height="46dp" android:text="Ayarlar"/>
         </GridLayout>
     </LinearLayout>
 </ScrollView>

@@ -41,7 +41,7 @@
             android:id="@+id/btn_rename"
             style="@style/Widget.CyberReign.Button.Primary"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="46dp"
             android:layout_marginTop="12dp"
             android:text="KULLANICI ADINI DEĞİŞTİR"/>
 
@@ -49,7 +49,7 @@
             android:id="@+id/btn_export"
             style="@style/Widget.CyberReign.Button.Ghost"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="46dp"
             android:layout_marginTop="8dp"
             android:text="KAYDI DIŞA AKTAR"/>
 
@@ -57,7 +57,7 @@
             android:id="@+id/btn_import"
             style="@style/Widget.CyberReign.Button.Ghost"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="46dp"
             android:layout_marginTop="8dp"
             android:text="KAYDI İÇE AKTAR"/>
 
@@ -65,7 +65,7 @@
             android:id="@+id/btn_abort"
             style="@style/Widget.CyberReign.Button.Ghost"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="46dp"
             android:layout_marginTop="8dp"
             android:text="AKTİF GÖREVİ İPTAL ET"/>
 
@@ -73,7 +73,7 @@
             android:id="@+id/btn_reset"
             style="@style/Widget.CyberReign.Button.Danger"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="46dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             android:text="OYUNU SIFIRLA"/>

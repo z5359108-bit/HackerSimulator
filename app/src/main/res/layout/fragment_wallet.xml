@@ -108,8 +108,8 @@
             android:orientation="horizontal"
             android:layout_marginTop="10dp">
 
-            <Button android:id="@+id/btn_deposit" style="@style/Widget.CyberReign.Button.Primary" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginRight="4dp" android:text="YATIR"/>
-            <Button android:id="@+id/btn_withdraw" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="ÇEK"/>
+            <Button android:id="@+id/btn_deposit" style="@style/Widget.CyberReign.Button.Primary" android:layout_width="0dp" android:layout_weight="1" android:layout_height="46dp" android:layout_marginRight="4dp" android:text="YATIR"/>
+            <Button android:id="@+id/btn_withdraw" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="46dp" android:layout_marginLeft="4dp" android:text="ÇEK"/>
         </LinearLayout>
 
         <LinearLayout
@@ -118,8 +118,8 @@
             android:orientation="horizontal"
             android:layout_marginTop="8dp">
 
-            <Button android:id="@+id/btn_loan" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginRight="4dp" android:text="KREDİ"/>
-            <Button android:id="@+id/btn_repay" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="ÖDE"/>
+            <Button android:id="@+id/btn_loan" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="46dp" android:layout_marginRight="4dp" android:text="KREDİ"/>
+            <Button android:id="@+id/btn_repay" style="@style/Widget.CyberReign.Button.Ghost" android:layout_width="0dp" android:layout_weight="1" android:layout_height="46dp" android:layout_marginLeft="4dp" android:text="ÖDE"/>
         </LinearLayout>
 
         <LinearLayout
@@ -129,8 +129,8 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp">
 
-            <Button android:id="@+id/btn_buy_btc" style="@style/Widget.CyberReign.Button.Primary" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginRight="4dp" android:text="BTC AL"/>
-            <Button android:id="@+id/btn_sell_btc" style="@style/Widget.CyberReign.Button.Danger" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="BTC SAT"/>
+            <Button android:id="@+id/btn_buy_btc" style="@style/Widget.CyberReign.Button.Primary" android:layout_width="0dp" android:layout_weight="1" android:layout_height="46dp" android:layout_marginRight="4dp" android:text="BTC AL"/>
+            <Button android:id="@+id/btn_sell_btc" style="@style/Widget.CyberReign.Button.Danger" android:layout_width="0dp" android:layout_weight="1" android:layout_height="46dp" android:layout_marginLeft="4dp" android:text="BTC SAT"/>
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

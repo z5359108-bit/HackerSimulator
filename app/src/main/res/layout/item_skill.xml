@@ -57,7 +57,7 @@
         android:id="@+id/btn_skill_up"
         style="@style/Widget.CyberReign.Button.Ghost"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="46dp"
         android:layout_marginTop="10dp"
         android:text="GELİŞTİR"/>
 </LinearLayout>
