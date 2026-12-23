@@ -34,7 +34,8 @@ object SkillTree {
 
     fun breachBonus(p: PlayerState): Double = rank(p, "sk_n2") * 0.05
 
-    fun lootMultiplier(p: PlayerState): Double = 1.0 + rank(p, "sk_n3") * 0.08
+    fun lootMultiplier(p: PlayerState): Double =
+        1.0 + rank(p, "sk_n3") * 0.08 + if (p.archetype == "analyst") 0.05 else 0.0
 
     fun heatMultiplier(p: PlayerState): Double = 1.0 - rank(p, "sk_s1") * 0.08
 

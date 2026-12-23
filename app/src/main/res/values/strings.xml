@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CyberReign</string>
+    <string name="title_dashboard">&gt;&gt; PANEL</string>
+    <string name="title_terminal">&gt;&gt; TERMİNAL</string>
+    <string name="title_network">&gt;&gt; AĞ</string>
+    <string name="title_missions">&gt;&gt; GÖREVLER</string>
+    <string name="title_wallet">&gt;&gt; CÜZDAN</string>
+    <string name="title_shop">&gt;&gt; SİYAH PAZAR</string>
+    <string name="title_skills">&gt;&gt; YETENEKLER</string>
+    <string name="title_achievements">&gt;&gt; BAŞARIMLAR</string>
+    <string name="title_settings">&gt;&gt; AYARLAR</string>
 </resources>

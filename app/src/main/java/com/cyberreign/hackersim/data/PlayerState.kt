@@ -5,6 +5,7 @@ import org.json.JSONObject
 
 data class PlayerState(
     var handle: String = "ghost_0x00",
+    var archetype: String = "balanced",
     var level: Int = 1,
     var xp: Long = 0,
     var skillPoints: Int = 3,
@@ -27,7 +28,9 @@ data class PlayerState(
     val completedMissions: LinkedHashSet<String> = LinkedHashSet(),
     var activeMission: String? = null,
     val breached: LinkedHashSet<String> = LinkedHashSet(),
-    val achievements: LinkedHashSet<String> = LinkedHashSet()
+    val achievements: LinkedHashSet<String> = LinkedHashSet(),
+    val intel: LinkedHashMap<String, Int> = LinkedHashMap(),
+    val botnet: LinkedHashSet<String> = LinkedHashSet()
 ) {
 
     fun addXp(amount: Long): Boolean {
@@ -45,6 +48,7 @@ data class PlayerState(
     fun toJournal(): JSONObject {
         val o = JSONObject()
         o.put("handle", handle)
+        o.put("archetype", archetype)
         o.put("level", level)
         o.put("xp", xp)
         o.put("skillPoints", skillPoints)
@@ -70,6 +74,10 @@ data class PlayerState(
         o.put("activeMission", activeMission ?: JSONObject.NULL)
         o.put("breached", JSONArray(breached))
         o.put("achievements", JSONArray(achievements))
+        val intelJson = JSONObject()
+        intel.forEach { (k, v) -> intelJson.put(k, v) }
+        o.put("intel", intelJson)
+        o.put("botnet", JSONArray(botnet))
         return o
     }
 
@@ -79,6 +87,7 @@ data class PlayerState(
         fun fromJournal(o: JSONObject): PlayerState {
             val p = PlayerState()
             p.handle = o.optString("handle", p.handle)
+            p.archetype = o.optString("archetype", "balanced")
             p.level = o.optInt("level", 1)
             p.xp = o.optLong("xp", 0)
             p.skillPoints = o.optInt("skillPoints", 3)
@@ -107,6 +116,10 @@ data class PlayerState(
                 val arr = o.optJSONArray(key)
                 if (arr != null) for (i in 0 until arr.length()) set.add(arr.optString(i))
             }
+            val intelObj = o.optJSONObject("intel")
+            if (intelObj != null) intelObj.keys().forEach { k -> p.intel[k] = intelObj.optInt(k, 0) }
+            val botnetArr = o.optJSONArray("botnet")
+            if (botnetArr != null) for (i in 0 until botnetArr.length()) p.botnet.add(botnetArr.optString(i))
             p.activeMission = if (o.isNull("activeMission")) null else o.optString("activeMission")
             return p
         }

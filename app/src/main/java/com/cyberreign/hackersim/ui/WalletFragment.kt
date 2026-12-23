@@ -33,18 +33,14 @@ class WalletFragment : Fragment() {
         view.findViewById<Button>(R.id.btn_repay).setOnClickListener { amountView()?.let { Economy.repay(it) ; refresh() } }
         view.findViewById<Button>(R.id.btn_buy_btc).setOnClickListener {
             amountView()?.let { n ->
-                if (Economy.buyBtc(n)) GameRepository.meta.put("btc_invested", GameRepository.meta.optLong("btc_invested", 0) + n)
+                Economy.buyBtc(n)
                 refresh()
             }
         }
         view.findViewById<Button>(R.id.btn_sell_btc).setOnClickListener {
             val p = GameRepository.state
             if (p.btc > 0) {
-                val invested = GameRepository.meta.optLong("btc_invested", 0)
-                val gained = Economy.sellBtc(p.btc)
-                val profit = gained - invested
-                if (profit > 0) GameRepository.meta.put("btc_profit", GameRepository.meta.optLong("btc_profit", 0) + profit)
-                GameRepository.meta.put("btc_invested", 0L)
+                Economy.sellBtc(p.btc)
                 AchievementEngine.checkAll(p)
             }
             refresh()

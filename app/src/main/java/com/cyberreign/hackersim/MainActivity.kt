@@ -2,6 +2,7 @@ package com.cyberreign.hackersim
 
 import android.os.Bundle
 import android.view.View
+import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
@@ -25,6 +26,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var headerHandle: TextView
     private lateinit var headerCredits: TextView
     private lateinit var headerHeat: TextView
+    private lateinit var headerHeatBar: ProgressBar
 
     private val stateListener = { _: Any -> runOnUiThread { refreshHeader() } }
 
@@ -36,6 +38,7 @@ class MainActivity : AppCompatActivity() {
         headerHandle = findViewById(R.id.header_handle)
         headerCredits = findViewById(R.id.header_credits)
         headerHeat = findViewById(R.id.header_heat)
+        headerHeatBar = findViewById(R.id.header_heat_bar)
 
         val nav = findViewById<BottomNavigationView>(R.id.bottom_nav)
         nav.setOnItemSelectedListener { item ->
@@ -75,7 +78,16 @@ class MainActivity : AppCompatActivity() {
         headerHandle.text = "${p.handle}  Lv${p.level}"
         headerCredits.text = Fmt.credits(p.credits)
         headerHeat.text = "HEAT ${p.heat} [${TraceSystem.heatLabel(p.heat)}]"
+        headerHeatBar.progress = p.heat
+        headerHeat.setTextColor(
+            if (p.heat >= 70) R.color.neon_red.toIntColor()
+            else if (p.heat >= 40) R.color.neon_amber.toIntColor()
+            else R.color.text_dim.toIntColor()
+        )
     }
+
+    private fun Int.toIntColor(): Int =
+        androidx.core.content.ContextCompat.getColor(this@MainActivity, this)
 
     fun showFragment(tag: String) {
         val existing = supportFragmentManager.findFragmentByTag(tag)
@@ -92,6 +104,7 @@ class MainActivity : AppCompatActivity() {
             else -> DashboardFragment()
         }
         supportFragmentManager.beginTransaction()
+            .setCustomAnimations(R.anim.slide_in, R.anim.fade_out, R.anim.fade_in, R.anim.fade_out)
             .replace(R.id.fragment_container, target, tag)
             .commit()
     }

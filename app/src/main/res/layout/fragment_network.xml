@@ -3,27 +3,148 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="16dp">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="AĞ TARAYICI"
-        android:textColor="@color/neon_green"
-        android:textStyle="bold"
-        android:textSize="18sp"/>
+        android:text="@string/title_network"
+        android:textAppearance="@style/TextAppearance.CyberReign.ScreenTitle"/>
 
     <TextView
         android:id="@+id/net_power"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@color/neon_cyan"
-        android:textSize="12sp"/>
+        android:layout_marginTop="4dp"
+        android:textAppearance="@style/TextAppearance.CyberReign.Body"
+        android:text="-"/>
+
+    <LinearLayout
+        android:id="@+id/net_session"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="10dp"
+        android:padding="12dp"
+        android:background="@drawable/bg_panel_accent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/session_title"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.CyberReign.Value"
+                android:textColor="@color/neon_green"
+                android:text="OTURUM"/>
+
+            <TextView
+                android:id="@+id/session_stage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp"
+                android:background="@drawable/bg_chip_amber"
+                android:textAppearance="@style/TextAppearance.CyberReign.Label"
+                android:textColor="@color/neon_amber"
+                android:text="İÇERİDE"/>
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/session_trace_bar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="8dp"
+            android:layout_marginTop="8dp"
+            android:progressDrawable="@drawable/bg_heat_bar"
+            android:max="100"
+            android:progress="0"/>
+
+        <TextView
+            android:id="@+id/session_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textAppearance="@style/TextAppearance.CyberReign.Body"
+            android:textSize="11sp"
+            android:text="iz 0/100"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/btn_exploit"
+                style="@style/Widget.CyberReign.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="46dp"
+                android:layout_marginRight="3dp"
+                android:text="EXPLOIT"/>
+
+            <Button
+                android:id="@+id/btn_escalate"
+                style="@style/Widget.CyberReign.Button.Ghost"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="46dp"
+                android:layout_marginLeft="3dp"
+                android:text="KÖK KIR"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="6dp">
+
+            <Button
+                android:id="@+id/btn_loot"
+                style="@style/Widget.CyberReign.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="46dp"
+                android:layout_marginRight="3dp"
+                android:text="GANİMET"/>
+
+            <Button
+                android:id="@+id/btn_clean"
+                style="@style/Widget.CyberReign.Button.Ghost"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="46dp"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:text="TEMİZLE"/>
+
+            <Button
+                android:id="@+id/btn_disconnect"
+                style="@style/Widget.CyberReign.Button.Danger"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="46dp"
+                android:layout_marginLeft="3dp"
+                android:text="ÇIK"/>
+        </LinearLayout>
+    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/net_recycler"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="8dp"/>
+        android:layout_marginTop="10dp"
+        android:overScrollMode="never"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp"/>
 </LinearLayout>

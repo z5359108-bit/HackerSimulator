@@ -40,6 +40,10 @@ object Economy {
         if (amountCredits <= 0 || p.credits < amountCredits) return false
         p.credits -= amountCredits
         p.btc += amountCredits / btcPrice
+        GameRepository.meta.put(
+            "btc_invested",
+            GameRepository.meta.optLong("btc_invested", 0) + amountCredits
+        )
         EventLog.add("BTC", "${Fmt.credits(amountCredits)} karşılığı ${Fmt.btc(p.btc)} alındı")
         return true
     }
@@ -49,6 +53,19 @@ object Economy {
         val sell = amountBtc.coerceAtMost(p.btc)
         if (sell <= 0.0) return 0
         val gross = (sell * btcPrice).toLong()
+        val invested = GameRepository.meta.optLong("btc_invested", 0)
+        val basis = if (p.btc <= 0.0) invested else (invested * (sell / p.btc)).toLong()
+        val profit = (gross - basis).coerceAtLeast(0L)
+        if (profit > 0) {
+            GameRepository.meta.put(
+                "btc_profit",
+                GameRepository.meta.optLong("btc_profit", 0) + profit
+            )
+        }
+        GameRepository.meta.put(
+            "btc_invested",
+            (invested - basis).coerceAtLeast(0L)
+        )
         p.btc -= sell
         p.credits += gross
         p.totalEarned += gross

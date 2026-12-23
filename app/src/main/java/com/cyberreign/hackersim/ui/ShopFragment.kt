@@ -42,6 +42,10 @@ class ShopFragment : Fragment() {
             if (item != null && state.credits >= row.price && !row.owned) {
                 state.credits -= row.price
                 if (row.isHardware) state.ownedHardware.add(row.id) else state.ownedSoftware.add(row.id)
+                com.cyberreign.hackersim.util.EventLog.add(
+                    "SHOP",
+                    "${row.name} alındı: -${com.cyberreign.hackersim.util.Fmt.credits(row.price)}"
+                )
                 AchievementEngine.checkAll(state)
                 GameRepository.notifyChanged()
             }

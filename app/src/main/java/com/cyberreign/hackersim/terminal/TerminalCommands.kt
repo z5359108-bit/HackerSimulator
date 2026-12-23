@@ -42,6 +42,14 @@ object TerminalCommands {
             "probe" -> probe(args)
             "hack" -> hack(args)
             "download" -> download(args)
+            "connect" -> connect(args)
+            "exploit" -> HackerEngine.exploit(p())
+            "escalate" -> HackerEngine.escalate(p())
+            "loot" -> HackerEngine.loot(p())
+            "clean" -> sessionClean()
+            "disconnect" -> sessionDisconnect()
+            "status" -> status()
+            "botnet" -> botnet(args)
             "crack" -> crack()
             "firewall" -> firewall()
             "cover" -> cover()
@@ -72,33 +80,35 @@ object TerminalCommands {
     }
 
     private fun help(): List<String> = listOf(
-        "KOMUTLAR:",
-        "  sysinfo              - sistem ozetin",
-        "  scan                 - agi tara, hedefleri listele",
-        "  probe <id>           - hedefi incele (sans hesabi)",
-        "  hack <id>            - hedefe siza",
-        "  download <id>        - hedefe siz + arsivi indir (ekstra odul)",
-        "  crack                - sifre kirma mini oyunu (HashLok gerekir)",
-        "  firewall             - guvenlik duvari mini oyunu",
-        "  cover                - izlerini temizle (heat -)",
-        "  trace                - heat durumun",
-        "  shop <hw|sw>         - magazayi listele",
-        "  buy <id>             - esya satin al",
-        "  skills               - yetenek agacin",
-        "  upgrade <id>         - yetenek yukselt",
-        "  missions             - gorevler",
-        "  story                - hikaye bolumleri",
-        "  accept <id>          - gorev kabul et",
-        "  abort                - aktif gorevi birak",
-        "  balance              - cuzdan",
-        "  deposit/withdraw <n> - banka islemleri",
-        "  loan/repay <n>       - kredi islemleri",
-        "  btc buy|sell <miktar>- bitcoin al/sat",
-        "  jobs / work          - meşru isler",
-        "  achievements         - basarimlar",
-        "  log                  - olay gunlugu",
-        "  save                 - kaydet",
-        "  clear                - ekran temizle"
+        "KOMUT REFERANSI:",
+        "  sysinfo               - operasyon profili",
+        "  scan                  - ag yuzey taramasi",
+        "  probe <id>            - ana bilgisayari derin incele (OS/servis/surum)",
+        "  hack <id>             - hizli vurus: %45 ganimet, dusuk iz",
+        "  download <id>         - hizli vurus + arsiv kopyalama",
+        "  connect <id>          - derin oturum ac (tam ganimet havuzu, canli iz)",
+        "  exploit               - oturumda exploit dagit (servis uyumu onemli)",
+        "  escalate              - sifreli DB'de root hash kir",
+        "  loot                  - kok erisimiyle ganimet cek (iz artar)",
+        "  clean                 - oturum izlerini temizle",
+        "  disconnect            - oturumu kapat (kalan iz heat'e doner)",
+        "  status                - oturum ve botnet durumu",
+        "  botnet recruit <id>   - ele gecirilen sistemi zombiye cevir (BotnetCore)",
+        "  crack                 - parola kirma modulu (HashForge gerekir)",
+        "  firewall              - guvenlik duvari by-pass modulu",
+        "  cover                 - log imzalarini temizle (heat -)",
+        "  trace                 - heat durumu",
+        "  shop <hw|sw>          - saglayici katalogu",
+        "  buy <id>              - edinim",
+        "  skills / upgrade <id> - yetenek yonetimi",
+        "  missions / story      - is havuzu ve hikâye hatti",
+        "  accept <id>/abort     - is kabul/birak",
+        "  balance               - mali durum",
+        "  deposit/withdraw/loan/repay <n> - banka",
+        "  btc buy|sell <miktar> - kripto",
+        "  jobs / work           - meşru gelir",
+        "  achievements / log    - kayitlar",
+        "  save / clear          - oturum yonetimi"
     )
 
     private fun sysinfo(): List<String> {
@@ -124,14 +134,15 @@ object TerminalCommands {
     )
 
     private fun scan(): List<String> {
-        val lines = mutableListOf(">> ag taranıyor...")
+        val lines = mutableListOf(">> Ag taramasi tamamlandi — ${ContentDB.targets.size} ana bilgisayar")
+        lines += "HOST                          SEC   EXPLOIT-GATE       STATUS"
         ContentDB.targets.forEach { t ->
             val known = p().breached.contains(t.id)
-            val tag = if (known) " [ELE GECIRILDI]" else ""
-            val exploit = t.minExploit?.let { ContentDB.software(it)?.name } ?: "acik"
-            lines += "  ${t.id.padEnd(10)} ${t.name.padEnd(30)} guv:${t.security}/10 exploit:$exploit$tag"
+            val exploit = t.minExploit?.let { ContentDB.software(it)?.name } ?: "-"
+            lines += "  " + t.host.padEnd(28) + ("${t.security}/10").padEnd(6) +
+                    exploit.padEnd(18) + (if (known) "PWNED" else "-")
         }
-        lines += ">> ${ContentDB.targets.size} hedef bulundu. probe <id> ile incele."
+        lines += ">> detay icin: probe <id>"
         AchievementEngine.checkAll(p())
         return lines
     }
@@ -161,6 +172,52 @@ object TerminalCommands {
         return result.lines
     }
 
+    private fun connect(args: List<String>): List<String> {
+        val t = resolveTarget(args.getOrNull(0)) ?: return listOf("kullanim: connect <id>")
+        val out = HackerEngine.connect(p(), t)
+        AchievementEngine.checkAll(p())
+        return out
+    }
+
+    private fun sessionClean(): List<String> = HackerEngine.clean(p())
+
+    private fun sessionDisconnect(): List<String> {
+        val out = HackerEngine.disconnect(p())
+        AchievementEngine.checkAll(p())
+        return out
+    }
+
+    private fun bar(value: Int, width: Int = 20): String {
+        val filled = (value / 5).coerceIn(0, width)
+        return buildString { repeat(filled) { append("#") }; repeat(width - filled) { append(".") } }
+    }
+
+    private fun status(): List<String> {
+        val lines = mutableListOf<String>()
+        val s = HackerEngine.session
+        if (s == null) {
+            lines += ">> aktif oturum yok"
+        } else {
+            val t = ContentDB.target(s.targetId)
+            lines += "OTURUM: ${t?.name} (${s.targetId})"
+            lines += "  asama  : ${s.stage}${if (s.rooted) " [ROOT]" else ""}"
+            lines += "  ganimet: alinan ${Fmt.credits(s.looted)} / kalan ${Fmt.credits(s.lootLeft)}"
+            lines += "  iz     : [${bar(s.trace)}] ${s.trace.coerceAtMost(100)}/100 (tick basina ~${HackerEngine.traceRate(p(), t!!)})"
+            lines += "  komutlar: exploit${if (s.rooted) "" else "/escalate"} | loot | clean | disconnect"
+        }
+        lines += ""
+        lines += HackerEngine.botnetList(p())
+        return lines
+    }
+
+    private fun botnet(args: List<String>): List<String> {
+        return when (args.getOrNull(0)?.lowercase()) {
+            "recruit" -> HackerEngine.botnetRecruit(p(), args.getOrNull(1) ?: "")
+            "list", null, "status" -> HackerEngine.botnetList(p())
+            else -> listOf("kullanim: botnet [recruit <id>|list]")
+        }
+    }
+
     private fun crack(): List<String> {
         if (!p().ownedSoftware.contains("sw_cracker") && !p().ownedSoftware.contains("sw_cracker_rainbow")) {
             return listOf("!! sifre kirmak icin HashLok veya Gokkusagi Atlas satin al (shop sw)")
@@ -182,8 +239,7 @@ object TerminalCommands {
 
     private fun trace(): List<String> {
         val h = p().heat
-        val bar = buildString { repeat(h / 5) { append("#") }; repeat(20 - h / 5) { append(".") } }
-        return listOf("heat [$bar] $h/100 [${TraceSystem.heatLabel(h)}]",
+        return listOf("heat [${bar(h)}] ${h.coerceAtMost(100)}/100 [${TraceSystem.heatLabel(h)}]",
             if (h >= 60) "!! baskin riski yuksek, 'cover' ile iz sil" else "net sessiz")
     }
 
@@ -321,7 +377,8 @@ object TerminalCommands {
         val amount = args.getOrNull(1)?.toDoubleOrNull()
         return when {
             op == "buy" && amount != null -> {
-                if (Economy.buyBtc(amount.toLong())) listOf(">> ${Fmt.credits(amount.toLong())} BTC alindi. fiyat: ${Fmt.price(Economy.btcPrice)}")
+                if (Economy.buyBtc(amount.toLong()))
+                    listOf(">> ${Fmt.credits(amount.toLong())} karşılığı BTC alındı. fiyat: ${Fmt.price(Economy.btcPrice)}")
                 else listOf("!! yetersiz kredi")
             }
             op == "sell" && amount != null -> {

@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    android:overScrollMode="never">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:paddingTop="40dp"
+        android:paddingBottom="24dp"
+        android:gravity="center_horizontal">
+
+        <ImageView
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:src="@drawable/ic_logo"
+            android:contentDescription="@string/app_name"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="CYBERREIGN"
+            android:fontFamily="@font/jetbrains_mono"
+            android:textStyle="bold"
+            android:textSize="26sp"
+            android:letterSpacing="0.28"
+            android:textColor="@color/neon_green"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="AĞA GİRİŞ — OPERATÖR KAYDI"
+            android:fontFamily="@font/jetbrains_mono"
+            android:textSize="10sp"
+            android:letterSpacing="0.18"
+            android:textColor="@color/text_dim"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:background="@color/panel_border"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="@drawable/bg_panel">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="OPERATÖR TAKMA ADI"
+                android:textAppearance="@style/TextAppearance.CyberReign.Label"/>
+
+            <EditText
+                android:id="@+id/login_handle"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_edit_dark"
+                android:paddingLeft="12dp"
+                android:paddingRight="12dp"
+                android:textColor="@color/neon_green"
+                android:textColorHint="@color/text_faint"
+                android:textSize="13sp"
+                android:fontFamily="@font/jetbrains_mono"
+                android:hint="örn: nightcrwlr"
+                android:inputType="text"
+                android:maxLength="14"
+                android:maxLines="1"/>
+
+            <TextView
+                android:id="@+id/login_handle_error"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textAppearance="@style/TextAppearance.CyberReign.Label"
+                android:textAllCaps="false"
+                android:letterSpacing="0.02"
+                android:textColor="@color/neon_red"
+                android:visibility="gone"
+                android:text="3-14 karakter: a-z, 0-9, _"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="OPERATÖR PROFİLİ"
+                android:textAppearance="@style/TextAppearance.CyberReign.Label"/>
+
+            <LinearLayout
+                android:id="@+id/login_arch_phantom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="10dp"
+                android:padding="12dp"
+                android:background="@drawable/bg_archetype">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="HAYALET"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:textStyle="bold"
+                        android:textSize="13sp"
+                        android:textColor="@color/neon_cyan"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:textAppearance="@style/TextAppearance.CyberReign.Body"
+                        android:textSize="10sp"
+                        android:text="+2 gizlilik | heat artışı %10 düşük"/>
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/check_phantom"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_chevron"
+                    android:rotation="180"
+                    android:visibility="gone"
+                    android:contentDescription="seçili"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/login_arch_breacher"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:background="@drawable/bg_archetype">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="KIRICI"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:textStyle="bold"
+                        android:textSize="13sp"
+                        android:textColor="@color/neon_green"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:textAppearance="@style/TextAppearance.CyberReign.Body"
+                        android:textSize="10sp"
+                        android:text="+2 hack gücü | sert exploit'ler"/>
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/check_breacher"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_chevron"
+                    android:rotation="180"
+                    android:visibility="gone"
+                    android:contentDescription="seçili"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/login_arch_analyst"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp"
+                android:padding="12dp"
+                android:background="@drawable/bg_archetype">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ANALİST"
+                        android:fontFamily="@font/jetbrains_mono"
+                        android:textStyle="bold"
+                        android:textSize="13sp"
+                        android:textColor="@color/neon_amber"/>
+
+                        <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:textAppearance="@style/TextAppearance.CyberReign.Body"
+                        android:textSize="10sp"
+                        android:text="+10 tarama istihbaratı | ganimet +%5"/>
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/check_analyst"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_chevron"
+                    android:rotation="180"
+                    android:visibility="gone"
+                    android:contentDescription="seçili"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_create"
+            style="@style/Widget.CyberReign.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="18dp"
+            android:text="KİMLİK OLUŞTUR"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.CyberReign.Body"
+            android:textSize="10sp"
+            android:text="Bu ortam tamamen kurgusaldır. Gerçek sistemlere\ngerçek saldırı öğretilmez — sadece simülasyon oynanır."/>
+    </LinearLayout>
+</ScrollView>

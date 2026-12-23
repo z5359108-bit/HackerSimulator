@@ -76,6 +76,8 @@ class TerminalFragment : Fragment() {
 
         TerminalCommands.postOutput = { out -> appendLines(out) }
         TerminalCommands.requestMinigame = { type, _ ->
+            com.cyberreign.hackersim.minigames.MinigameCoordinator.mode =
+                com.cyberreign.hackersim.minigames.MinigameCoordinator.MODE_STANDALONE
             when (type) {
                 "brute" -> com.cyberreign.hackersim.minigames.BruteForceMinigame()
                     .show(parentFragmentManager, com.cyberreign.hackersim.minigames.BruteForceMinigame.TAG)
@@ -97,7 +99,7 @@ class TerminalFragment : Fragment() {
         if (text.isBlank()) return
         TerminalParser.pushHistory(text)
         historyIndex = -1
-        appendLines(listOf("ghost@cyberreign:~$ $text"))
+        appendLines(listOf("root@ops:~# $text"))
         val out = TerminalCommands.execute(text)
         if (out.isNotEmpty()) appendLines(out)
     }

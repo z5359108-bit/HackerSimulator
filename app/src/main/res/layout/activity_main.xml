@@ -9,41 +9,82 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="10dp"
-        android:background="@color/panel_dark"
-        android:gravity="center_vertical">
+        android:orientation="vertical"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp"
+        android:background="@drawable/bg_header">
 
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_weight="1"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CYBERREIGN"
+                android:textColor="@color/text_faint"
+                android:textSize="9sp"
+                android:letterSpacing="0.3"
+                android:fontFamily="@font/jetbrains_mono"/>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"/>
+
+            <TextView
+                android:id="@+id/header_credits"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/neon_amber"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:text="0 cr"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="4dp">
+
             <TextView
                 android:id="@+id/header_handle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/neon_green"
-                android:textSize="14sp"
+                android:textSize="15sp"
                 android:textStyle="bold"
+                android:letterSpacing="0.04"
                 android:text="ghost"/>
+
             <TextView
                 android:id="@+id/header_heat"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
-                android:textColor="@color/neon_amber"
-                android:textSize="11sp"
+                android:layout_marginLeft="12dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="@color/text_dim"
+                android:textSize="10sp"
+                android:letterSpacing="0.04"
                 android:text="HEAT"/>
-        </LinearLayout>
 
-        <TextView
-            android:id="@+id/header_credits"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/neon_cyan"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:text="credits"/>
+            <ProgressBar
+                android:id="@+id/header_heat_bar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="120dp"
+                android:layout_height="5dp"
+                android:progressDrawable="@drawable/bg_heat_bar"
+                android:max="100"
+                android:progress="0"/>
+        </LinearLayout>
     </LinearLayout>
 
     <FrameLayout
@@ -57,7 +98,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/panel_dark"
-        app:itemIconTint="@color/neon_green"
-        app:itemTextColor="@color/text_dim"
+        app:itemIconTint="@color/nav_item_tint"
+        app:itemTextColor="@color/nav_item_tint"
+        app:itemActiveIndicatorStyle="@style/Widget.CyberReign.NavIndicator"
+        app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav"/>
 </LinearLayout>

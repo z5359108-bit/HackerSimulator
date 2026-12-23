@@ -52,6 +52,14 @@ object TickEngine {
         val decay = if (p.ownedSoftware.contains("sw_av")) 4 else 2
         TraceSystem.reduceHeat(p, decay)
 
+        HackerEngine.tickSession(p).forEach { EventLog.add("OTURUM", it) }
+
+        if (p.botnet.isNotEmpty()) {
+            val income = HackerEngine.botnetIncomePerTick(p)
+            if (income > 0) Economy.addCredits(p, income, "BOTNET")
+            if (wasDay) TraceSystem.addHeat(p, p.botnet.size)
+        }
+
         randomEvent(p)
 
         GameRepository.persist()

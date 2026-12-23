@@ -3,44 +3,49 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
-    android:background="@drawable/bg_panel"
-    android:padding="10dp"
-    android:layout_marginBottom="6dp"
-    android:gravity="center_vertical">
+    android:layout_marginBottom="10dp"
+    android:padding="14dp"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_panel">
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_weight="1"
         android:layout_height="wrap_content"
         android:orientation="vertical">
+
         <TextView
             android:id="@+id/shop_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/text_primary"
-            android:textStyle="bold"
-            android:textSize="14sp"/>
+            android:textAppearance="@style/TextAppearance.CyberReign.Value"
+            android:textColor="@color/neon_purple"
+            android:text="ürün"/>
+
         <TextView
             android:id="@+id/shop_meta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/text_dim"
-            android:textSize="11sp"/>
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.CyberReign.Body"
+            android:textSize="11sp"
+            android:text="-"/>
     </LinearLayout>
 
     <TextView
         android:id="@+id/shop_price"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginRight="10dp"
+        android:textAppearance="@style/TextAppearance.CyberReign.Value"
         android:textColor="@color/neon_amber"
-        android:textSize="12sp"
-        android:layout_marginEnd="8dp"/>
+        android:text="0"/>
 
     <Button
         android:id="@+id/btn_buy"
+        style="@style/Widget.CyberReign.Button.Primary"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="AL"
-        android:backgroundTint="@color/panel_elevated"
-        android:textColor="@color/neon_green"/>
+        android:minWidth="96dp"
+        android:layout_height="46dp"
+        android:text="AL"/>
 </LinearLayout>
