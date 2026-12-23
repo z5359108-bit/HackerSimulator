@@ -25,8 +25,16 @@ class MissionsFragment : Fragment() {
         recycler.adapter = makeAdapter()
         view.findViewById<Button>(R.id.btn_abort).setOnClickListener {
             MissionEngine.abort(GameRepository.state)
-            recycler.adapter = makeAdapter()
+            refresh(recycler)
         }
+        refresh(recycler)
+    }
+
+    private fun refresh(recycler: RecyclerView) {
+        val hasActive = GameRepository.state.activeMission != null
+        view?.findViewById<Button>(R.id.btn_abort)?.visibility =
+            if (hasActive) View.VISIBLE else View.GONE
+        recycler.adapter = makeAdapter()
     }
 
     private fun makeAdapter(): MissionAdapter {
@@ -36,7 +44,7 @@ class MissionsFragment : Fragment() {
                     MissionEngine.availableContracts(GameRepository.state)
         ) { m, action ->
             if (action == "accept") MissionEngine.accept(GameRepository.state, m)
-            recycler?.adapter = makeAdapter()
+            recycler?.let { r -> refresh(r) }
         }
     }
 }

@@ -10,11 +10,9 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.cyberreign.hackersim.data.GameRepository
 import com.cyberreign.hackersim.data.SaveManager
-import com.cyberreign.hackersim.util.Fmt
 
 class LoginActivity : AppCompatActivity() {
 
@@ -24,35 +22,13 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         GameRepository.init(this)
 
-        val hasSave = SaveManager(this).hasSave() && GameRepository.initialized &&
+        val returning = SaveManager(this).hasSave() && GameRepository.initialized &&
                 GameRepository.state.ticks > 0L
-
-        if (hasSave) showWelcome() else showRegistration()
-    }
-
-    private fun showWelcome() {
-        setContentView(R.layout.activity_login_welcome)
-        val p = GameRepository.state
-        findViewById<TextView>(R.id.welcome_handle).text = p.handle
-        findViewById<TextView>(R.id.welcome_info).text =
-            "Seviye ${p.level}  |  Toplam ${Fmt.credits(p.totalEarned)}\n" +
-                    "Sızma: ${p.hacksSucceeded}  |  Gün: ${p.daysSurvived}"
-
-        findViewById<Button>(R.id.btn_continue).setOnClickListener {
+        if (returning) {
             goMain()
+            return
         }
-        findViewById<Button>(R.id.btn_new_identity).setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle("Yeni kimlik")
-                .setMessage("Mevcut kayıt kalıcı olarak silinecek. Devam edilsin mi?")
-                .setPositiveButton("Sil ve yeniden başla") { _, _ ->
-                    SaveManager(this).wipe()
-                    GameRepository.reset("ghost_0x00")
-                    showRegistration()
-                }
-                .setNegativeButton("İptal", null)
-                .show()
-        }
+        showRegistration()
     }
 
     private fun showRegistration() {

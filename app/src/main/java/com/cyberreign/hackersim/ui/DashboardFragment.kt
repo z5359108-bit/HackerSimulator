@@ -84,7 +84,7 @@ class DashboardFragment : Fragment() {
         view.findViewById<TextView>(R.id.dash_stats).text =
             "Sızma: ${p.hacksSucceeded}/${p.hacksAttempted} | Gün: ${p.daysSurvived} | Toplam: ${Fmt.credits(p.totalEarned)}"
         view.findViewById<TextView>(R.id.dash_btc).text =
-            "₿ ${Fmt.btc(p.btc)}"
+            Fmt.btc(p.btc)
         view.findViewById<TextView>(R.id.dash_btc_sub).text =
             "≈ ${Fmt.price(Economy.btcPrice)}"
 

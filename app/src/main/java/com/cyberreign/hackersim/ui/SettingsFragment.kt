@@ -24,7 +24,7 @@ class SettingsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         view.findViewById<TextView>(R.id.settings_info).text =
-            "CyberReign: Hacker Simulator v1.3.1\nKurgusal bir hacking oyunudur; hiçbir gerçek sistemle bağlantısı yoktur.\n\nKayıt: otomatik (her tick)\nHandle: ${GameRepository.state.handle}"
+            "CyberReign: Hacker Simulator v1.4.0\nKurgusal bir hacking oyunudur; hiçbir gerçek sistemle bağlantısı yoktur.\n\nKayıt: otomatik (her tick)\nHandle: ${GameRepository.state.handle}"
 
         view.findViewById<Button>(R.id.btn_rename).setOnClickListener {
             val input = EditText(requireContext()).apply {

@@ -69,9 +69,11 @@
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="12dp"
+                android:maxLines="1"
+                android:ellipsize="end"
                 android:textColor="@color/text_dim"
                 android:textSize="10sp"
-                android:letterSpacing="0.08"
+                android:letterSpacing="0.04"
                 android:text="HEAT"/>
 
             <ProgressBar
