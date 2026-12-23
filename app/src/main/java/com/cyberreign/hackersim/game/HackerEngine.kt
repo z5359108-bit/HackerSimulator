@@ -117,7 +117,9 @@ object HackerEngine {
         if (!hasExploitFor(p, t)) {
             val needed = t.minExploit?.let { ContentDB.software(it)?.name } ?: "exploit"
             lines += "!! başarısız: $needed yüklü değil"
-            return HackResult(t, false, 0, 2, lines)
+            val heat = TraceSystem.addHeat(p, 2)
+            lines += ">> heat +$heat (şu an ${p.heat})"
+            return HackResult(t, false, 0, heat, lines)
         }
 
         val chance = successChance(p, t)

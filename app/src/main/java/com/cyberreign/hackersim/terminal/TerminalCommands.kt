@@ -187,6 +187,11 @@ object TerminalCommands {
         return out
     }
 
+    private fun bar(value: Int, width: Int = 20): String {
+        val filled = (value / 5).coerceIn(0, width)
+        return buildString { repeat(filled) { append("#") }; repeat(width - filled) { append(".") } }
+    }
+
     private fun status(): List<String> {
         val lines = mutableListOf<String>()
         val s = HackerEngine.session
@@ -194,11 +199,10 @@ object TerminalCommands {
             lines += ">> aktif oturum yok"
         } else {
             val t = ContentDB.target(s.targetId)
-            val bar = buildString { repeat(s.trace / 5) { append("#") }; repeat(20 - s.trace / 5) { append(".") } }
             lines += "OTURUM: ${t?.name} (${s.targetId})"
             lines += "  asama  : ${s.stage}${if (s.rooted) " [ROOT]" else ""}"
             lines += "  ganimet: alinan ${Fmt.credits(s.looted)} / kalan ${Fmt.credits(s.lootLeft)}"
-            lines += "  iz     : [$bar] ${s.trace}/100 (tick basina ~${HackerEngine.traceRate(p(), t!!)})"
+            lines += "  iz     : [${bar(s.trace)}] ${s.trace.coerceAtMost(100)}/100 (tick basina ~${HackerEngine.traceRate(p(), t!!)})"
             lines += "  komutlar: exploit${if (s.rooted) "" else "/escalate"} | loot | clean | disconnect"
         }
         lines += ""
@@ -235,8 +239,7 @@ object TerminalCommands {
 
     private fun trace(): List<String> {
         val h = p().heat
-        val bar = buildString { repeat(h / 5) { append("#") }; repeat(20 - h / 5) { append(".") } }
-        return listOf("heat [$bar] $h/100 [${TraceSystem.heatLabel(h)}]",
+        return listOf("heat [${bar(h)}] ${h.coerceAtMost(100)}/100 [${TraceSystem.heatLabel(h)}]",
             if (h >= 60) "!! baskin riski yuksek, 'cover' ile iz sil" else "net sessiz")
     }
 
@@ -374,7 +377,8 @@ object TerminalCommands {
         val amount = args.getOrNull(1)?.toDoubleOrNull()
         return when {
             op == "buy" && amount != null -> {
-                if (Economy.buyBtc(amount.toLong())) listOf(">> ${Fmt.credits(amount.toLong())} BTC alindi. fiyat: ${Fmt.price(Economy.btcPrice)}")
+                if (Economy.buyBtc(amount.toLong()))
+                    listOf(">> ${Fmt.credits(amount.toLong())} karşılığı BTC alındı. fiyat: ${Fmt.price(Economy.btcPrice)}")
                 else listOf("!! yetersiz kredi")
             }
             op == "sell" && amount != null -> {

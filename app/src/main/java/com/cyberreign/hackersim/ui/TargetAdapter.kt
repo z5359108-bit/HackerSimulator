@@ -99,6 +99,8 @@ class TargetAdapter(
         holder.btnProbe.setOnClickListener { onAction(t, "probe") }
         holder.btnHack.setOnClickListener { onAction(t, "hack") }
         holder.btnConnect.setOnClickListener { onAction(t, "connect") }
-        holder.btnConnect.isEnabled = !breached || HackerEngine.session == null
+        val connectEnabled = !breached || HackerEngine.session == null
+        holder.btnConnect.isEnabled = connectEnabled
+        holder.btnConnect.alpha = if (connectEnabled) 1f else 0.45f
     }
 }

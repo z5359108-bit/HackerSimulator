@@ -27,6 +27,7 @@ import com.cyberreign.hackersim.util.Fmt
 class NetworkFragment : Fragment() {
 
     private val listener = { _: Any -> refreshSession() }
+    private var targetAdapter: TargetAdapter? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -40,8 +41,9 @@ class NetworkFragment : Fragment() {
             "Hack Gücü: ${Device.hackPower(p)} | Gizlilik: ${Device.stealthScore(p)}"
 
         val recycler = view.findViewById<RecyclerView>(R.id.net_recycler)
+        targetAdapter = TargetAdapter(ContentDB.targets) { t, a -> runAction(t, a) }
         recycler.layoutManager = LinearLayoutManager(requireContext())
-        recycler.adapter = TargetAdapter(ContentDB.targets) { t, a -> runAction(t, a) }
+        recycler.adapter = targetAdapter
 
         view.findViewById<Button>(R.id.btn_exploit).setOnClickListener {
             val s = HackerEngine.session
@@ -87,9 +89,7 @@ class NetworkFragment : Fragment() {
         TerminalCommands.postOutput?.invoke(out)
         EventLog.add("AĞ", out.firstOrNull()?.removePrefix(">> ") ?: action)
         refreshSession()
-        view?.findViewById<RecyclerView>(R.id.net_recycler)?.let {
-            it.adapter = TargetAdapter(ContentDB.targets) { t, a -> runAction(t, a) }
-        }
+        targetAdapter?.notifyDataSetChanged()
     }
 
     private fun runSessionCmd(cmd: String) {
@@ -97,9 +97,7 @@ class NetworkFragment : Fragment() {
         TerminalCommands.postOutput?.invoke(out)
         EventLog.add("OTURUM", out.firstOrNull()?.removePrefix(">> ") ?: cmd)
         refreshSession()
-        view?.findViewById<RecyclerView>(R.id.net_recycler)?.let {
-            it.adapter = TargetAdapter(ContentDB.targets) { t, a -> runAction(t, a) }
-        }
+        targetAdapter?.notifyDataSetChanged()
     }
 
     private fun refreshSession() {
@@ -131,7 +129,7 @@ class NetworkFragment : Fragment() {
 
         view.findViewById<ProgressBar>(R.id.session_trace_bar).progress = s.trace
         view.findViewById<TextView>(R.id.session_info).text =
-            "iz ${s.trace}/100  |  ganimet: ${Fmt.credits(s.looted)} alındı, " +
+            "iz ${s.trace.coerceAtMost(100)}/100  |  ganimet: ${Fmt.credits(s.looted)} alındı, " +
                     "${Fmt.credits(s.lootLeft)} kaldı" +
                     if (t?.encrypted == true && !s.rooted) "  |  DB şifreli" else ""
 

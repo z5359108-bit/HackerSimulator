@@ -45,6 +45,9 @@ object TraceSystem {
             val paid = fine.coerceAtMost(p.credits)
             p.credits -= paid
             val heatBefore = p.heat
+            if (heatBefore >= 90) {
+                GameRepository.meta.put("survivor_flag", true)
+            }
             p.heat = (p.heat * 0.4).toInt()
             val msg = "BASKIN! Ekip kapına dayandı. Ekipman yapılandırıldı, " +
                     "${Fmt.credits(paid)} ceza ödedin. Heat ${heatBefore} -> ${p.heat}"
