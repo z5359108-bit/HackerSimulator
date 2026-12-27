@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "§b§lADMIN PANEL §r§7[Doku v1.1]",
+    "description": "Admin Panel behavior pack için gereken dokular.",
+    "uuid": "d4f6a8b0-3c5e-4a7b-8f9c-1c2d3e4f5a6b",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e5a7b9c1-4d6f-4b8c-9a0d-2d3e4f5a6b7c",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}
