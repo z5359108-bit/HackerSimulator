@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "admin:admin",
+      "menu_category": {
+        "category": "equipment",
+        "group": "itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": "admin_console",
+      "minecraft:display_name": {
+        "value": "§b§lADMIN KONSOLU§r\n§7Sag tikla paneli ac"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:glint": true,
+      "minecraft:hover_text_color": "aqua"
+    }
+  }
+}
