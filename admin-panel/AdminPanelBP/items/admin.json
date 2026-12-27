@@ -11,7 +11,7 @@
     "components": {
       "minecraft:icon": "admin_console",
       "minecraft:display_name": {
-        "value": "§b§lADMIN KONSOLU§r\n§7Sag tikla paneli ac"
+        "value": "§b§lADMIN KONSOLU§r\n§7Sağ tıkla paneli aç"
       },
       "minecraft:max_stack_size": 1,
       "minecraft:glint": true,

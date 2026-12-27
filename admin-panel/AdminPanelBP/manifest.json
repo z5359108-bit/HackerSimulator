@@ -1,30 +1,50 @@
 {
   "format_version": 2,
   "header": {
-    "name": "§b§lADMIN PANEL §r§7[v1.0 | MCPE 1.26.71.1]",
-    "description": "§7Sag tikla admin konsolunu ac: oyuncu modu, zaman, hava, dunya kurallari, etkiler, isinlanma, yaratiklar, bolge insaasi, kitler.\n§8Sag tikla ac - oyma gerektirmez",
+    "name": "§b§lADMIN PANEL §r§7[v1.1 | MCPE 1.26.71.1]",
+    "description": "§7Sağ tıkla admin konsolunu aç: oyun modu, zaman, hava, dünya kuralları, etkiler, ışınlanma, yaratıklar, bölge inşaatı, kitler.\n§8Sağ tıkla aç - oyma gerektirmez",
     "uuid": "e7a1c93b-4f2d-4b8e-9c1a-8d3f5a7b2c41",
-    "version": [1, 0, 0],
-    "min_engine_version": [1, 26, 0]
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "b2d4e6f8-1a3c-4e5b-8d7f-9a0b1c2d3e4f",
-      "version": [1, 0, 0]
+      "version": [
+        1,
+        1,
+        0
+      ]
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "c3e5f7a9-2b4d-4f6a-9e8b-0b1c2d3e4f5a",
       "entry": "scripts/main.js",
-      "version": [1, 0, 0]
+      "version": [
+        1,
+        1,
+        0
+      ]
     }
   ],
   "dependencies": [
     {
       "uuid": "d4f6a8b0-3c5e-4a7b-8f9c-1c2d3e4f5a6b",
-      "version": [1, 0, 0]
+      "version": [
+        1,
+        0,
+        0
+      ]
     },
     {
       "module_name": "@minecraft/server",
